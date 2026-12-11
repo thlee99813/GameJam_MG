@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5129384710293847561
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5129384710293847562}
+  - component: {fileID: 5129384710293847563}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5129384710293847562
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5129384710293847561}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5129384710293847563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5129384710293847561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a64150dcabae535479137235fcb30e3b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  _isDontDestroyOnLoad: 1
+  _audioMixer: {fileID: 24100000, guid: 8e89149c83c19844d89d3bf6f3ed616a, type: 2}
+  _bgmGroup: {fileID: 1394921634799734539, guid: 8e89149c83c19844d89d3bf6f3ed616a, type: 2}
+  _sfxGroup: {fileID: 1412258559362344614, guid: 8e89149c83c19844d89d3bf6f3ed616a, type: 2}
+  _ambientGroup: {fileID: -5598792078847073258, guid: 8e89149c83c19844d89d3bf6f3ed616a, type: 2}
+  _bgmSourceA: {fileID: 0}
+  _bgmSourceB: {fileID: 0}
+  _ambientSource: {fileID: 0}
+  _sfxPoolParent: {fileID: 0}
+  _sfxPoolSize: 24
+  _dialogueTypingSfx: {fileID: 11400000, guid: e9947620d8db7ae4ab454130ad2d956c, type: 2}
+  _dialogueTypingSfxInterval: 0.06

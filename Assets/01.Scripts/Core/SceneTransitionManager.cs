@@ -1,0 +1,118 @@
+using System;
+using System.Collections;
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// 페이드 아웃 → (BGM/Ambient 페이드) → 비동기 로드 → 페이드 인 순서로 씬을 전환한다.
+/// 전환 중 중복 호출은 무시한다. FadeView가 없으면 페이드 없이 전환한다.
+/// </summary>
+public class SceneTransitionManager : Singleton<SceneTransitionManager>
+{
+    [Header("Fade")]
+    [SerializeField] private SceneTransitionFadeView _fadeView;
+    [SerializeField, Min(0f)] private float _fadeOutDuration = 0.5f;
+    [SerializeField, Min(0f)] private float _fadeInDuration = 0.5f;
+    [SerializeField] private bool _fadeInOnStart = true;
+
+    [Header("Audio")]
+    [SerializeField] private bool _fadeOutAudio = true;
+    [SerializeField, Min(0f)] private float _audioFadeOutDuration = 0.8f;
+
+    public bool IsTransitioning { get; private set; }
+
+    /// <summary>새 씬이 활성화된 직후, 페이드 인 전에 호출된다.</summary>
+    public event Action<Scene> SceneLoaded;
+
+    protected override void Init()
+    {
+    }
+
+    private IEnumerator Start()
+    {
+        if (Instance != this || !_fadeInOnStart || _fadeView == null) yield break;
+        yield return _fadeView.FadeIn(_fadeInDuration).WaitForCompletion();
+    }
+
+    public void LoadScene(SceneReference scene, Action beforeLoad = null) => LoadScene(scene.ScenePath, beforeLoad);
+
+    /// <summary>씬 이름 또는 경로(Assets/.../Main.unity)로 전환한다.</summary>
+    public void LoadScene(string sceneNameOrPath, Action beforeLoad = null)
+    {
+        if (IsTransitioning) return;
+
+        if (string.IsNullOrEmpty(sceneNameOrPath))
+        {
+            Debug.LogError("[SceneTransitionManager] 씬 이름이 비어 있습니다.");
+            return;
+        }
+
+        IsTransitioning = true;
+        StartCoroutine(TransitionRoutine(sceneNameOrPath, beforeLoad));
+    }
+
+    public void ReloadCurrentScene() => LoadScene(SceneManager.GetActiveScene().path);
+
+    public Tween FadeScreenOut(float duration) => _fadeView != null ? _fadeView.FadeOut(duration) : null;
+    public Tween FadeScreenIn(float duration) => _fadeView != null ? _fadeView.FadeIn(duration) : null;
+
+    public void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    private IEnumerator TransitionRoutine(string sceneNameOrPath, Action beforeLoad)
+    {
+        Coroutine bgmFade = null;
+        Coroutine ambientFade = null;
+
+        if (_fadeOutAudio && AudioManager.Instance != null)
+        {
+            bgmFade = StartCoroutine(AudioManager.Instance.StopBgmAndWait(_audioFadeOutDuration));
+            ambientFade = StartCoroutine(AudioManager.Instance.StopAmbientAndWait(_audioFadeOutDuration));
+        }
+
+        if (_fadeView != null)
+            yield return _fadeView.FadeOut(_fadeOutDuration).WaitForCompletion();
+
+        if (bgmFade != null) yield return bgmFade;
+        if (ambientFade != null) yield return ambientFade;
+
+        ResetRuntimeState();
+        beforeLoad?.Invoke();
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneNameOrPath);
+
+        if (operation == null)
+        {
+            Debug.LogError($"[SceneTransitionManager] 씬을 로드할 수 없습니다. 빌드 프로필에 등록됐는지 확인하세요: {sceneNameOrPath}");
+            if (_fadeView != null) yield return _fadeView.FadeIn(_fadeInDuration).WaitForCompletion();
+            IsTransitioning = false;
+            yield break;
+        }
+
+        while (!operation.isDone)
+            yield return null;
+
+        yield return null;
+        SceneLoaded?.Invoke(SceneManager.GetActiveScene());
+
+        if (_fadeView != null)
+            yield return _fadeView.FadeIn(_fadeInDuration).WaitForCompletion();
+
+        IsTransitioning = false;
+    }
+
+    private static void ResetRuntimeState()
+    {
+        if (GameTimeManager.Instance != null)
+            GameTimeManager.Instance.ClearAllPauses();
+        else
+            Time.timeScale = 1f;
+    }
+}

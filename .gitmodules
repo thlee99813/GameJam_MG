@@ -1,0 +1,3 @@
+[submodule "Assets/06.Audio/Licensed"]
+	path = Assets/06.Audio/Licensed
+	url = https://github.com/thlee99813/JamAudio.git
