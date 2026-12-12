@@ -32,7 +32,7 @@ BGM·환경음·효과음을 한 곳에서 재생하고 버스별 볼륨을 관�
 
 ## 의존
 
-- 쓰는 곳: [편지 화면](LetterGame.md), [별빛 우편국](MagicPost.md), [씬 전환](SceneTransition.md), [대화](Dialogue.md), [컷씬](Cutscene.md)
+- 쓰는 곳: [편지 화면](LetterGame.md), [게임 규칙](MagicPost.md), [씬 전환](SceneTransition.md), [대화](Dialogue.md), [컷씬](Cutscene.md)
 
 ## 미정
 

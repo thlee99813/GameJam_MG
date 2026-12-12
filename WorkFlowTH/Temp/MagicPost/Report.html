@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>별빛 우편국 작업 정리</title>
+<title>Return to Magical Girls 작업 정리</title>
 <style>
 /* 기획서와 같은 우체국 창구 색을 쓴다. 표는 흰 편지지 위에 놓아 읽기 쉽게 한다. */
 :root{color-scheme:dark;--wood:#131c30;--wood2:#1c2943;--line:#3a4b6e;--ink:#eef2fa;--soft:#b4c1da;--sky:#8fc1ee;--paper:#f6f5f1;--pen:#1a2338;--brass:#e0b45c}
@@ -29,7 +29,8 @@ th,td{text-align:left;vertical-align:top;padding:12px 18px;border-top:1px solid 
 thead th{border-top:0;font-size:15px;color:#4b5873}
 tbody th{white-space:nowrap;width:1%}
 td.who{white-space:nowrap;width:1%}
-td code{color:#1f4c86}
+td code,td a{color:#1f4c86}
+a{color:var(--sky)}
 .b{display:inline-block;font-size:14px;font-weight:700;line-height:1;padding:5px 8px;border-radius:3px;white-space:nowrap}
 .t{background:#cfe3f7;color:#12304f}.h{background:#f4dfb0;color:#4c3509}.o{background:#fff;color:#8c2226;box-shadow:inset 0 0 0 2px #b3262c}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:20px;font-size:16px;color:var(--soft)}
@@ -49,16 +50,16 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
 <body>
 
 <header class="band">
-  <h1>별빛 우편국 작업 정리</h1>
-  <p class="lead">홍찬영의 이야기, 규칙, 음악과 이태환의 그림, 화면을 한 게임으로 합쳤다. 타이틀부터 결말까지 돌아가고 Windows 제출 파일도 있다. 2026년 12월 12일 오후 기준이다.</p>
+  <h1>Return to Magical Girls 작업 정리</h1>
+  <p class="lead">홍찬영의 이야기, 규칙, 음악과 이태환의 그림, 화면을 한 게임으로 합치고, 이태환이 해 본 뒤 규칙을 바꿨다. 그림과 UI는 바꾸는 중이다. 2026년 12월 12일 저녁 기준이다.</p>
   <div class="first">
     <img class="shot" src="../../Planning/Screenshots/02_Censor.png" width="1920" height="1080" alt="소라가 본부에 보내는 편지에서 ‘무엇을’ 어구를 검게 가린 게임 화면">
     <div>
-      <h2>사람이 할 일</h2>
+      <h2>다음에 할 일</h2>
       <ol class="todo">
-        <li><h3>직접 해 보기</h3><p>두 명 모두 처음부터 끝까지 한다.<br><code>Builds/NightPost/NightPost.exe</code></p></li>
-        <li><h3>소리 듣기</h3><p>배경음과 효과음의 크기를 귀로 확인한다.</p></li>
-        <li><h3>제출하기</h3><p>제출할 곳을 정해 올리고, 내려받아 실행해 본다.<br><code>Builds/NightPost-Win64.zip</code><br>홍찬영 PC에 있는 같은 이름의 파일은 합치기 전 것이다.</p></li>
+        <li><h3>스토리 다시 보기</h3><p>홍찬영이 읽고 정리한다. <a href="Story.html">이야기 페이지</a>에서 바로 고칠 수 있다.</p></li>
+        <li><h3>UI, 도장, 연필 새로 만들기</h3><p>이태환이 레퍼런스를 넣은 뒤 시작한다.</p></li>
+        <li><h3>직접 해 보고 제출하기</h3><p>두 명이 새 빌드를 끝까지 해 보고 소리를 듣는다. 제출할 곳은 아직 모른다.</p></li>
       </ol>
     </div>
   </div>
@@ -71,18 +72,19 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
     <thead><tr><th scope="col">항목</th><th scope="col">결정</th><th scope="col">정한 사람</th></tr></thead>
     <tbody>
       <tr><th scope="row">역할</th><td>둘 다 개발한다. 이태환은 아트, 홍찬영은 음악을 함께 맡는다.</td><td class="who"><span class="b t">이태환</span></td></tr>
-      <tr><th scope="row">주인공 그림</th><td>레퍼런스 캐릭터를 거의 그대로 옮기고 Pixel Snapper만 쓴다. 상반신이 보이게 하고 화면의 8분의 1쯤 차지한다.</td><td class="who"><span class="b t">이태환</span></td></tr>
+      <tr><th scope="row">주인공 그림</th><td>레퍼런스 캐릭터를 거의 그대로 쓴다. 화면의 8분의 1쯤 차지한다. 테두리를 더 선명하게 하고, 숨쉬기와 눈 깜빡임처럼 움직이게 한다.</td><td class="who"><span class="b t">이태환</span></td></tr>
       <tr><th scope="row">합치는 기준</th><td>따로 만든 두 게임 중 이야기, 규칙, 음악은 홍찬영 것을, 그림과 화면은 이태환 쪽 것을 쓴다.</td><td class="who"><span class="b o">확인 필요</span></td></tr>
-      <tr><th scope="row">제목</th><td>별빛 우편국</td><td class="who"><span class="b h">홍찬영</span></td></tr>
+      <tr><th scope="row">제목</th><td>Return to Magical Girls</td><td class="who"><span class="b t">이태환</span></td></tr>
       <tr><th scope="row">분량</th><td>6주 동안 18통. 매주 하루, 소라, 이슬 순서로 한 통씩 온다.</td><td class="who"><span class="b t">이태환</span> <span class="b h">홍찬영</span></td></tr>
-      <tr><th scope="row">정신력</th><td>직원 36, 동기 각각 16. 가린 어구 하나에 직원이 1, 남긴 어구 하나에 받는 동기가 1을 잃는다. 회복은 없다.</td><td class="who"><span class="b h">홍찬영</span></td></tr>
-      <tr><th scope="row">가리기</th><td>누르면 가리고 다시 누르면 되돌린다. 서술어는 가릴 수 없다. 도장을 찍으면 고칠 수 없다.</td><td class="who"><span class="b h">홍찬영</span></td></tr>
-      <tr><th scope="row">분기</th><td>본부나 가족에게 보내는 편지에서 ‘무엇을’을 가리면 다음 주 답장이 바뀐다.</td><td class="who"><span class="b h">홍찬영</span></td></tr>
-      <tr><th scope="row">결말</th><td>동기마다 비밀을 두 번 공개, 한 번 공개, 모두 가림, 연락 두절의 네 가지가 있다.</td><td class="who"><span class="b h">홍찬영</span></td></tr>
+      <tr><th scope="row">정신력</th><td>직원 56, 동기 각각 14에서 시작한다. 회복은 없다. 동기의 숫자와 예상 피해는 보여 주지 않고 표정으로만 알린다.</td><td class="who"><span class="b t">이태환</span> <span class="b o">확인 필요</span></td></tr>
+      <tr><th scope="row">가리기</th><td>누르면 가리고 다시 누르면 되돌린다. 비용은 언제·어디서·누가 1, 왜 2, 어떻게 3, 무엇을 4가 기본이고 편지마다 조금 다르다.</td><td class="who"><span class="b t">이태환</span> <span class="b o">확인 필요</span></td></tr>
+      <tr><th scope="row">받는 동기의 피해</th><td>남긴 어구마다 충격이 0~5로 다르고, 확률로 다친다. 다치면 1부터 충격 값 사이에서 깎인다. 5개 이상 가리면 불안해져서 따로 깎인다.</td><td class="who"><span class="b t">이태환</span> <span class="b o">확인 필요</span></td></tr>
+      <tr><th scope="row">분기</th><td>본부나 가족에게 보내는 편지는 그대로 전해짐, 비밀, 오해의 세 갈래다. 오해 갈래의 글은 초안이다.</td><td class="who"><span class="b t">이태환</span> <span class="b o">확인 필요</span></td></tr>
+      <tr><th scope="row">결말</th><td>동기마다 두 번 전해짐, 한 번 전해짐, 한 번도 전해지지 않음, 연락 두절의 네 가지가 있다. 오해는 전해진 것으로 세지 않는다.</td><td class="who"><span class="b h">홍찬영</span> <span class="b o">확인 필요</span></td></tr>
       <tr><th scope="row">게임오버</th><td>직원이 0이 되면 끝난다. 중간 저장은 없다.</td><td class="who"><span class="b t">이태환</span> <span class="b h">홍찬영</span></td></tr>
-      <tr><th scope="row">얼굴 연결</th><td>보라색 머리와 달 장식은 하루, 안경과 땋은 머리는 소라, 주황 머리와 털망토는 이슬.</td><td class="who"><span class="b o">확인 필요</span></td></tr>
+      <tr><th scope="row">얼굴 연결</th><td>소라는 지금 모습을 유지하고 테두리만 선명하게 한다. 하루와 이슬은 완전히 새로 디자인한다.</td><td class="who"><span class="b t">이태환</span></td></tr>
       <tr><th scope="row">표정</th><td>절반 이하면 지친 얼굴, 0이면 그림자가 된다. 새로 그리지 않고 색과 그늘만 바꿨다.</td><td class="who"><span class="b o">확인 필요</span></td></tr>
-      <tr><th scope="row">화면 배치</th><td>왼쪽에 책상 뒤의 직원, 가운데에 편지, 오른쪽에 동기 세 명. 받는 동기의 액자가 밝아지고, 잃을 양이 미리 보인다.</td><td class="who"><span class="b o">확인 필요</span></td></tr>
+      <tr><th scope="row">화면 배치</th><td>UI는 전부 새로 만든다. 도장과 연필도 포함한다.</td><td class="who"><span class="b t">이태환</span></td></tr>
       <tr><th scope="row">결말 화면</th><td>동기마다 얼굴과 함께 한 장씩 보여 준다.</td><td class="who"><span class="b o">확인 필요</span></td></tr>
       <tr><th scope="row">소리</th><td>배경음, 봉투, 펜, 도장은 홍찬영 것이다. 되돌리기, 정신력 감소, 무너짐, 게임오버 소리 네 개는 임시로 만들어 넣었다.</td><td class="who"><span class="b o">확인 필요</span></td></tr>
     </tbody>
@@ -91,31 +93,29 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
 
 <section class="band">
   <h2>동기 세 명</h2>
-  <p class="lead">왼쪽부터 평소, 절반 이하, 연락 두절일 때의 얼굴이다.</p>
+  <p class="lead">왼쪽부터 평소, 절반 이하, 연락 두절일 때의 얼굴이다. 하루와 이슬은 곧 새 그림으로 바뀐다.</p>
   <div class="cast">
     <div><div class="face"><img src="../../../Assets/04.Art/Textures/Characters/Haru.png" width="130" height="130" alt="하루의 평소 얼굴"><img src="../../../Assets/04.Art/Textures/Characters/Haru_Tired.png" width="130" height="130" alt="하루의 지친 얼굴"><img src="../../../Assets/04.Art/Textures/Characters/Haru_Broken.png" width="130" height="130" alt="그림자가 된 하루"></div><h3>하루, 솔섬 등대</h3><p>기억을 태워 뱃길을 밝힌다. 아빠 이름마저 잊을까 두렵다.</p></div>
     <div><div class="face"><img src="../../../Assets/04.Art/Textures/Characters/Sora.png" width="130" height="130" alt="소라의 평소 얼굴"><img src="../../../Assets/04.Art/Textures/Characters/Sora_Tired.png" width="130" height="130" alt="소라의 지친 얼굴"><img src="../../../Assets/04.Art/Textures/Characters/Sora_Broken.png" width="130" height="130" alt="그림자가 된 소라"></div><h3>소라, 눈꽃역 밤열차</h3><p>규칙에 엄격한 검표원이다. 표 없는 그림자 아이를 만나 보고를 망설인다.</p></div>
     <div><div class="face"><img src="../../../Assets/04.Art/Textures/Characters/Iseul.png" width="130" height="130" alt="이슬의 평소 얼굴"><img src="../../../Assets/04.Art/Textures/Characters/Iseul_Tired.png" width="130" height="130" alt="이슬의 지친 얼굴"><img src="../../../Assets/04.Art/Textures/Characters/Iseul_Broken.png" width="130" height="130" alt="그림자가 된 이슬"></div><h3>이슬, 설산</h3><p>긴 겨울을 지킨다. 꽃을 본 적 없는 동생에게 봄을 보여 주고 싶다.</p></div>
   </div>
   <div class="shots">
-    <figure><img class="shot" src="../../Planning/Screenshots/01_Title.png" width="1920" height="1080" loading="lazy" alt="밤의 우편국을 배경으로 한 타이틀 화면"><figcaption>타이틀</figcaption></figure>
+    <figure><img class="shot" src="../../Planning/Screenshots/01_Title.png" width="1920" height="1080" loading="lazy" alt="밤의 우편국을 배경으로 한 타이틀 화면"><figcaption>타이틀. 제목과 규칙을 바꾸기 전 화면이다.</figcaption></figure>
     <figure><img class="shot" src="../../Planning/Screenshots/04_LateGame.png" width="1920" height="1080" loading="lazy" alt="모두 지친 6주차의 편지 화면"><figcaption>6주차. 모두의 정신력이 절반 아래다.</figcaption></figure>
   </div>
 </section>
 
 <section class="band alt">
-  <h2>플레이해서 확인한 것</h2>
-  <p class="lead">에디터와 확인용 빌드에서 가상 마우스로 끝까지 진행했다. 예외는 없었다.</p>
+  <h2>새 규칙의 난이도</h2>
+  <p class="lead">실제 규칙 코드로 방법마다 2만 판을 돌린 결과다. 사람이 핵심을 얼마나 맞힐지는 가정이라 직접 해 봐야 안다.</p>
   <table>
     <thead><tr><th scope="col">진행 방법</th><th scope="col">결과</th></tr></thead>
     <tbody>
-      <tr><th scope="row">모두 가리기</th><td>6통째에 직원의 정신력이 0이 되어 게임오버</td></tr>
-      <tr><th scope="row">하나도 안 가리기</th><td>12통을 보낸 뒤 세 명 모두 연락 두절, 남은 6통은 반송</td></tr>
-      <tr><th scope="row">모두 살리기</th><td>18통 완주. 직원 6, 동기는 각각 1이 남았다. 셋을 살리려면 동기에게 가는 편지에서 모두 27개 이상 가려야 한다.</td></tr>
-      <tr><th scope="row">다시 하기</th><td>정신력과 분기가 처음 상태로 돌아온다</td></tr>
-      <tr><th scope="row">화면 크기</th><td>1920×1080과 1280×720에서 확인</td></tr>
-      <tr><th scope="row">코드 검사</th><td>컴파일 오류 0건, 게임 코드의 WTH 경고 0건, 씬과 프리팹의 참조 누락 0건</td></tr>
-      <tr><th scope="row">제출 파일</th><td>새 폴더에 풀어 화면 없이 15초 실행했고 로그에 오류가 없었다. 47.7MB</td></tr>
+      <tr><th scope="row">모두 가리기</th><td>항상 게임오버</td></tr>
+      <tr><th scope="row">하나도 안 가리기</th><td>세 명을 모두 살린 판은 3%</td></tr>
+      <tr><th scope="row">늘 ‘무엇을’만 가리기</th><td>세 명을 모두 살린 판은 19%</td></tr>
+      <tr><th scope="row">읽고 핵심을 절반쯤 맞히기</th><td>세 명을 모두 살린 판은 58%</td></tr>
+      <tr><th scope="row">읽고 핵심을 72% 맞히기</th><td>세 명을 모두 살린 판은 73%</td></tr>
     </tbody>
   </table>
 </section>
@@ -125,19 +125,14 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
   <ul class="two">
     <li><h3>사람의 플레이와 청취</h3><p>소리는 재생과 출력 신호만 확인했다. 귀로 듣지는 않았다.</p></li>
     <li><h3>다른 PC</h3><p>이 PC에서만 실행했다.</p></li>
-    <li><h3>합친 뒤의 전체 화면</h3><p>합치기 전에는 정상이었다. 화면비가 16:9가 아니면 검은 띠가 생긴다.</p></li>
-    <li><h3>같은 횟수의 다른 결말</h3><p>하루는 두 번 공개, 소라는 한 번, 이슬은 모두 가린 결말만 화면으로 봤다. 나머지 조합은 띄워 보지 않았다.</p></li>
+    <li><h3>전체 화면</h3><p>두 작업을 합친 뒤에는 보지 않았다. 화면비가 16:9가 아니면 검은 띠가 생긴다.</p></li>
+    <li><h3>주인공의 감은 눈</h3><p>눈을 감을 때 왼쪽 눈 위의 머리카락이 잠깐 늘어난다. 감은 눈 그림이 있으면 깨끗해진다.</p></li>
   </ul>
 </section>
 
 <section class="band alt">
   <h2>홍찬영에게 알릴 것</h2>
-  <ul class="two">
-    <li><h3>그대로 둔 것</h3><p>편지 글, 규칙 코드, <code>NightPost.unity</code>는 고치지 않았다. 글은 <code>Assets/08.Data/MagicPost.json</code>에서 고치면 합친 게임에도 들어간다.</p></li>
-    <li><h3>고친 것</h3><p>빌드 메뉴가 Main과 Play 씬을 담는다. TMP 설정에서 한글이 단어 중간에 끊기지 않는 옵션을 켰다. 이 옵션은 <code>NightPost.unity</code>에도 적용된다.</p></li>
-    <li><h3>배경음</h3><p>플레이를 시작하거나 다시 하면 곡이 처음부터 나온다. 직원이 쓰러진 뒤의 결말에는 배경음이 없다.</p></li>
-    <li><h3>편지 파일 오류</h3><p>파일이 잘못되면 게임이 멈추는 대신 안내 화면과 타이틀로 버튼이 나온다.</p></li>
-  </ul>
+  <p class="lead">고칠 순서와 물어볼 것은 인계서 <code>WorkFlowTH/Project/Handoff.md</code>에 있다.</p>
 </section>
 
 <section class="band">
@@ -150,11 +145,13 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
       <tr><th scope="row">화면 코드</th><td><code>Assets/01.Scripts/Letter/</code>, <code>Assets/02.Prefabs/Letter/</code></td></tr>
       <tr><th scope="row">그림</th><td><code>Assets/04.Art/Textures/Characters/</code>, <code>Assets/04.Art/Textures/PostOffice/</code></td></tr>
       <tr><th scope="row">소리</th><td><code>Assets/06.Audio/MagicPost/</code>, <code>Assets/06.Audio/Game/</code></td></tr>
+      <tr><th scope="row">이야기</th><td><a href="Story.html">이야기 페이지</a>, <code>Assets/08.Data/MagicPost.json</code></td></tr>
+      <tr><th scope="row">수치</th><td><code>Assets/08.Data/MagicPostBalance.json</code></td></tr>
       <tr><th scope="row">줄거리</th><td><code>WorkFlowTH/Planning/Letters.md</code></td></tr>
       <tr><th scope="row">제출용 소개 글</th><td><code>WorkFlowTH/Planning/NightPostSubmission.md</code></td></tr>
       <tr><th scope="row">시스템 설명</th><td><code>WorkFlowTH/Specs/MagicPost.md</code>, <code>WorkFlowTH/Specs/LetterGame.md</code></td></tr>
       <tr><th scope="row">할 일</th><td><code>WorkFlowTH/Project/TODO.md</code></td></tr>
-      <tr><th scope="row">기획서 화면</th><td><code>WorkFlowTH/Temp/MagicPost/index.html</code></td></tr>
+      <tr><th scope="row">기획서 화면</th><td><a href="index.html">기획서 페이지</a></td></tr>
     </tbody>
   </table>
   <p class="lead" style="margin:20px auto 0">합치면서 뺀 것은 임시 제목 ‘지워진 안부’, 임시 편지 31통과 그 규칙, 임시 배경음이다.</p>

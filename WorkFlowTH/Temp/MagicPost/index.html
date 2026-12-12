@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>별빛 우편국 기획서</title>
+<title>Return to Magical Girls 기획서</title>
 <style>
 /* 낡은 우체국 창구: 남색 목재 바탕 위에 흰 편지지, 황동과 봉랍으로만 강조한다. */
 :root{color-scheme:dark;--wood:#131c30;--wood2:#1c2943;--line:#3a4b6e;--ink:#eef2fa;--soft:#b4c1da;--sky:#8fc1ee;--paper:#f6f5f1;--pen:#1a2338;--brass:#e0b45c;--seal:#b3262c}
@@ -90,7 +90,7 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
 <body>
 <header class="band top">
   <div class="title">
-    <h1>별빛 우편국</h1>
+    <h1>Return to Magical Girls</h1>
     <p class="key"><span>마법소녀들의 편지를 검열한다</span></p>
   </div>
   <div class="hero">
@@ -120,14 +120,14 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
     <li><h3>편지를 받는다</h3><p>보낸 사람과 받는 사람을 본다.</p></li>
     <li><h3>문장을 읽는다</h3><p>누가, 언제, 어디서, 무엇을, 어떻게, 왜.</p></li>
     <li><h3>단어를 가린다</h3><p>문장 전체가 아니라 고른 단어를 통째로 가린다.</p></li>
-    <li><h3>결과를 본다</h3><p>어떤 단어를 몇 개 가렸는지에 따라 정신력과 결과가 달라진다.</p></li>
+    <li><h3>결과를 본다</h3><p>무엇을 가렸는지에 따라 정신력과 이야기가 달라진다.</p></li>
     <li><h3>다음 편지로 간다</h3><p>내 정신력이 먼저 0이 되면, 그때까지 진행된 채로 게임오버다.</p></li>
   </ol>
 </section>
 
 <section class="band">
-  <h2>가리면 내 정신력이 깎인다 <span class="tag fix">확정</span></h2>
-  <p class="lead">어구 하나를 가리면 내 정신력이 1, 가리지 않으면 받는 동기의 정신력이 1 깎인다. 나는 36, 세 명은 각각 16에서 시작한다.<br>한번 깎인 정신력은 돌아오지 않는다. 편지의 어구를 눌러서 가려 보자.</p>
+  <h2>무엇을 가릴지 글을 읽고 정한다 <span class="tag fix">확정</span></h2>
+  <p class="lead">어구마다 가리는 데 드는 정신력이 다르다. ‘어떻게’와 ‘무엇을’은 비싸지만 중요한 내용일 때가 많다. 나는 56, 세 명은 각각 14에서 시작한다.<br>한번 깎인 정신력은 돌아오지 않는다. 편지의 어구를 눌러서 가려 보자.</p>
   <div class="desk">
     <div class="letter">
       <div class="addr"><span>보낸 사람 <strong>하루</strong></span><span>받는 사람 <strong>가족</strong></span></div>
@@ -143,11 +143,16 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
       <button class="reset" id="reset" type="button">모두 되돌리기</button>
     </div>
   </div>
+  <ul class="list two three" style="margin-top:28px">
+    <li><h3>남기면 다칠 수 있다</h3><p>안 가린 어구는 확률로 받는 동기를 다치게 한다. 중요한 내용일수록 자주, 크게 다친다.</p></li>
+    <li><h3>너무 가려도 다친다</h3><p>다섯 개 이상 가리면 받는 동기가 불안해한다. 모두 가리기는 정답이 아니다.</p></li>
+    <li><h3>미리 알려 주지 않는다</h3><p>게임에는 내가 잃을 정신력만 나온다. 동기가 얼마나 다칠지, 이야기가 어떻게 바뀔지는 숨긴다.</p></li>
+  </ul>
 </section>
 
 <section class="band" style="padding-top:0">
-  <h2>‘무엇을’을 가리면 다음 주 답장이 바뀐다 <span class="tag fix">확정</span></h2>
-  <p class="lead">본부나 가족에게 보내는 편지에서만 갈린다. 누르면 위 편지에 그대로 적용된다.</p>
+  <h2>본부와 가족에게 가는 편지는 세 갈래로 나뉜다 <span class="tag fix">확정</span></h2>
+  <p class="lead">그대로 전해지거나, 비밀이 지켜지거나, 오해가 생긴다. 갈래마다 다음 주 답장이 다르다. 누르면 위 편지에 그대로 적용된다.</p>
   <div class="rows" id="rows"></div>
 </section>
 
@@ -168,7 +173,7 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
     <li><h3>소라</h3><p>규칙에 엄격한 밤열차 검표원이다. 표 없는 그림자 아이를 만나 처음으로 보고를 망설인다.</p></li>
     <li><h3>이슬</h3><p>설산의 긴 겨울을 지킨다. 꽃을 본 적 없는 동생에게 봄을 보여 주고 싶다.</p></li>
   </ul>
-  <p class="lead note" style="margin-bottom:0">본부와 가족에게 보낸 두 통에서 비밀을 몇 번 공개했는지에 따라 결말이 갈린다. 정신력이 0이 된 사람과는 연락이 끊긴다.</p>
+  <p class="lead note" style="margin-bottom:0">본부와 가족에게 보낸 두 통이 몇 번 그대로 전해졌는지에 따라 결말이 갈린다. 정신력이 0이 된 사람과는 연락이 끊긴다.</p>
 </section>
 
 <section class="band alt">
@@ -184,6 +189,9 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
 <section class="band">
   <h2>제출 전에 남은 일</h2>
   <ul class="list two three">
+    <li><h3>스토리 다시 보기</h3><p>홍찬영이 편지, 세 갈래 답장, 결말을 처음부터 읽고 고친다.</p></li>
+    <li><h3>화면과 그림 바꾸기</h3><p>UI, 도장, 연필, 하루와 이슬의 디자인을 새로 만들고 캐릭터를 선명하게 한다.</p></li>
+    <li><h3>다시 빌드하기</h3><p>새 규칙, 글, 그림을 넣어 빌드한다.</p></li>
     <li><h3>직접 해 보기</h3><p>두 명 모두 빌드한 게임을 처음부터 끝까지 해 본다.</p></li>
     <li><h3>소리 듣기</h3><p>배경음과 효과음의 크기를 귀로 확인한다.</p></li>
     <li><h3>제출하기</h3><p>제출할 곳을 정해 올리고, 내려받아 실행해 본다.</p></li>
@@ -192,8 +200,8 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
 
 <script>
 {
-const WORDS=[['언제','오늘 아침',1],['어디서','등대에서',1],['누가','내가',1],['왜','기억이 흐려져',1],['어떻게','한참 만에',1],['무엇을','아빠 이름을',1]];
-const CASES=[['‘아빠 이름을’을 남긴다',[],'아빠는 가게 문을 일찍 닫고 묵은 사진첩을 꺼냈다.'],['‘아빠 이름을’을 가린다',[5],'아빠는 딸이 오랜만에 고향 생각을 했다며 웃었다.']];
+const WORDS=[['언제','오늘 아침',1],['어디서','등대에서',1],['누가','내가',1],['왜','기억이 흐려져',2],['어떻게','한참 만에',3],['무엇을','아빠 이름을',4]];
+const CASES=[['그대로 전한다',[],'아빠는 가게 문을 일찍 닫고 묵은 사진첩을 꺼냈다.'],['비밀: ‘아빠 이름을’을 가린다',[5],'아빠는 딸이 오랜만에 고향 생각을 했다며 웃었다.'],['오해: ‘기억이 흐려져’만 가린다',[3],'아빠는 하루가 집을 잊을 만큼 바쁜 줄 알았다. 그날 별사탕은 조금 탔다.']];
 const $=id=>document.getElementById(id),hid=new Set();
 const price=i=>WORDS[i][2];
 const total=a=>a.reduce((n,i)=>n+price(i),0);
@@ -204,7 +212,7 @@ const draw=()=>{
   document.querySelectorAll('button.w').forEach(b=>{const h=hid.has(+b.dataset.i);b.setAttribute('aria-pressed',h);b.setAttribute('aria-label',WORDS[b.dataset.i][0]+' '+WORDS[b.dataset.i][1]+(h?' 가림':''))});
   $('cost').textContent=on.length?'−'+total(on):'0';
   $('sum').textContent=on.length?`가린 어구 ${on.length}개`:'가린 어구가 없다.';
-  const k=hid.has(5)?1:0;
+  const k=hid.has(5)?1:hid.has(3)?2:0;
   $('mom').textContent=CASES[k][2];
   document.querySelectorAll('.row').forEach((r,i)=>r.setAttribute('aria-current',i===k));
 };

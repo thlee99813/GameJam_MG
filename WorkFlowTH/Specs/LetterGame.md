@@ -4,7 +4,7 @@
 
 ## 목적
 
-타이틀(Main)과 플레이(Play) 씬에서 [별빛 우편국](MagicPost.md)의 규칙을 화면으로 보여 준다. 정신력, 분기, 결말 계산은 `PostSession`이 맡고 이 화면은 결과만 표시한다.
+타이틀(Main)과 플레이(Play) 씬에서 [게임 규칙](MagicPost.md)의 규칙을 화면으로 보여 준다. 정신력, 분기, 결말 계산은 `PostSession`이 맡고 이 화면은 결과만 표시한다.
 
 ## 글 바꾸는 법
 
@@ -12,6 +12,7 @@
 2. Unity로 돌아와 `Assets/00.Scenes/Main.unity`에서 Play를 누른다.
 
 - 문법이 틀리거나 필요한 항목이 비면 "편지 파일을 읽지 못했다" 화면이 나온다. 원인은 Console에 남는다.
+- 숫자는 `Assets/08.Data/MagicPostBalance.json`에서 고친다. 뜻은 [게임 규칙](MagicPost.md#편지와-상태)에 있다.
 - 게임 제목은 `Assets/08.Data/Letters/LetterAssetSet.asset`의 `Game Title`에서 바꾼다.
 - 동기의 지역 이름은 `Assets/01.Scripts/Letter/Editor/LetterSceneBuilder.cs`의 `regions`와 Play 씬의 `Character_*/Region`에 있다.
 
@@ -24,7 +25,7 @@
 | 펜 | `Assets/06.Audio/MagicPost/Pen.asset` | 어구를 가릴 때 |
 | 도장 | `Assets/06.Audio/MagicPost/Stamp.asset` | 보낼 때 |
 | 되돌리기 | `Assets/06.Audio/Game/Cue_Unmark.asset` | 가린 어구를 되돌릴 때 |
-| 정신력 감소 | `Assets/06.Audio/Game/Cue_SanityDown.asset` | 직원이나 동기의 정신력이 깎일 때 |
+| 정신력 감소 | `Assets/06.Audio/Game/Cue_SanityDown.asset` | 직원의 정신력이 깎일 때. 동기가 다친 것은 알리지 않는다 |
 | 무너짐 | `Assets/06.Audio/Game/Cue_Break.asset` | 직원이나 동기의 정신력이 0이 될 때. 정신력 감소 대신 나온다 |
 | 게임오버 | `Assets/06.Audio/Game/Cue_GameOver.asset` | 직원이 쓰러진 뒤 첫 장. 배경음은 멈춘다 |
 
@@ -41,22 +42,30 @@
 ## 동작
 
 1. 시작을 누르면 플레이 씬으로 넘어간다. 주차가 바뀌면 주차를 알린다.
-2. 편지가 올라오면 어구를 눌러 가리거나 되돌린다. 직원과 받는 동기가 잃을 양을 막대와 숫자로 미리 보여 준다. 받는 동기의 액자를 밝힌다.
-3. 첫 편지에는 조작 안내를, 본부나 가족에게 가는 편지에는 답장이 달라진다는 안내를 보여 준다.
+2. 편지가 올라오면 어구를 눌러 가리거나 되돌린다. 직원이 잃을 양만 막대와 숫자로 미리 보여 준다. 받는 동기의 액자를 밝힌다.
+3. 첫 편지에만 조작 안내를 보여 준다.
 4. 도장이나 보내기를 누르면 한 번만 보내고 결과 글을 보여 준다. 연락이 끊긴 동기의 차례에는 반송 글만 나온다.
 5. 끝나면 동기별 결말을 얼굴과 함께 한 장씩 보여 준다. 직원이 쓰러졌으면 게임오버 글이 먼저 나온다.
 6. 마지막 장에서 다시 하기는 플레이 씬을 새로 열고, 타이틀로는 타이틀로 돌아간다.
 
+- 동기의 정신력, 잃을 양, 답장이 달라진다는 사실은 화면에 드러내지 않는다. 동기의 상태는 얼굴로만 알 수 있다.
 - 정신력이 절반 이하면 지친 얼굴, 0이면 그림자 얼굴을 쓴다.
+- 시험할 때는 Play 씬 `PlayCanvas`의 `LetterPlayController`에서 `Seed`에 0이 아닌 값을 넣으면 같은 판이 나온다.
 - 중간 저장은 없다.
 
 ## 화면 배치와 그림 규칙
 
-- 왼쪽에 직원, 가운데에 편지, 오른쪽에 하루, 소라, 이슬의 얼굴과 정신력이 있다.
+- 왼쪽에 직원, 가운데에 편지, 오른쪽에 하루, 소라, 이슬의 얼굴이 있다.
 - 기준 화면은 1920×1080이다. 그림은 칸 수대로 저장하고 2배로 키워 도트 한 칸이 화면의 2픽셀이 된다. 확대 비율은 정수만 쓰고 Point 필터로 선명하게 보인다.
 - 직원(`Hero`)은 원본 그림(Ref98)에서 배경만 오려내고 Pixel Snapper만 거친 도트다. 얼굴을 다시 그리지 않는다.
 - `_Tired`와 `_Broken`은 새로 그린 그림이 아니라 기본 그림의 색과 그늘을 바꾼 것이다.
 - 책상, 편지지, 봉투, 펜, 도장, 액자, 버튼은 `Assets/04.Art/Textures/PostOffice/`에 있다.
+
+## 주인공 움직임
+
+- `Assets/01.Scripts/Letter/LetterHeroMotionView.cs`가 주인공 그림을 격자로 나눠 숨쉬기, 고개, 머리카락과 리본, 눈 깜빡임을 만든다. 추가 패키지는 없다.
+- 움직이는 위치와 크기는 `Assets/08.Data/Letters/HeroMotion.asset`에서 고친다. 좌표는 `Reference Size`(216×290) 그림의 왼쪽 위에서 잰다.
+- 같은 자세와 비율의 그림은 크기가 달라도 `Assets/04.Art/Textures/Characters/Hero*.png`만 바꾸면 된다. 자세가 다르면 눈과 머리카락의 좌표를 다시 잰다. 화면 크기는 그림 칸 수의 2배라서, 칸 수가 바뀌면 `LetterSpriteSlot`의 배율도 맞춰야 한다.
 
 ## 씬 배치·연결
 
@@ -68,12 +77,12 @@
 
 ## 의존
 
-- [별빛 우편국](MagicPost.md), [오디오](Audio.md), [씬 전환](SceneTransition.md), [공용 입력](Input.md). 움직임에는 DOTween, 글자에는 TextMesh Pro를 쓴다.
+- [게임 규칙](MagicPost.md), [오디오](Audio.md), [씬 전환](SceneTransition.md), [공용 입력](Input.md). 움직임에는 DOTween, 글자에는 TextMesh Pro를 쓴다.
 - 한글이 단어 중간에서 끊기지 않으려면 `Assets/TextMesh Pro/Resources/TMP Settings.asset`의 `Use Modern Line Breaking`이 켜져 있어야 한다.
 
 ## 확인 상태
 
-- 에디터와 확인용 Windows 빌드에서 확인: 모두 가리기(6통째 게임오버), 안 가리기(12통 발송, 6통 반송, 연락 두절 결말), 세 명을 모두 살린 완주, 공개 2번·1번·0번 결말, 다시 하기, 타이틀로, 끝내기. 마우스는 가상 마우스로 조작했고 화면은 1920×1080과 1280×720이다.
-- 소리는 재생되는 때와 출력 신호만 확인했다.
-- 글이 비거나 문법이 틀리거나 필요한 항목이 빠졌을 때의 안내 화면은 에디터에서만 확인했다.
+- 에디터 Play 모드에서 확인: 모두 가리기(5통째 게임오버), 안 가리기, 핵심만 가리기(세 명 생존), 세 갈래 답장, 다시 하기, 타이틀로, 같은 씨앗의 재현, 동기 칸에 숫자와 막대가 없는 것.
+- `PostSession` 코드를 Unity 밖에서 전략마다 2만 판 돌려 결말 12개와 편지 갈래 30개가 모두 나오는 것을 확인했다.
+- 새 규칙과 주인공 움직임은 Windows 빌드에서 아직 확인하지 않았다. 이전 빌드(16:48)에서는 가상 마우스 조작, 소리 재생, 1920×1080과 1280×720 화면을 확인했다.
 - 미검증: 사람이 처음부터 끝까지 해 보기, 소리를 직접 듣기, 다른 PC에서 실행하기.
