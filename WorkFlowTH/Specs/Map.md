@@ -4,3 +4,14 @@
 
 | 시스템 | Spec |
 | --- | --- |
+| 오디오 | [Audio](Audio.md) |
+| 씬 전환 | [SceneTransition](SceneTransition.md) |
+| 공용 입력 | [Input](Input.md) |
+| 시간·일시정지 | [TimePause](TimePause.md) |
+| 저장 | [SaveStorage](SaveStorage.md) |
+| 대화 | [Dialogue](Dialogue.md) |
+| 컷씬 | [Cutscene](Cutscene.md) |
+| 오브젝트 풀링 | [Pooling](Pooling.md) |
+| ESC 팝업 닫기 | [EscapePopup](EscapePopup.md) |
+
+초기 작성: 2026-12-12
