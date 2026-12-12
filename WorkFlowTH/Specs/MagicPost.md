@@ -1,10 +1,10 @@
 # 별빛 우편국
 
-우편국 직원이 편지의 어구를 가리고 발송해 동기 세 명과 자신의 정신력을 관리한다. [여섯 주의 편지](../Planning/Letters.md)에 인물과 분기별 줄거리가 있다.
+우편국 직원이 편지의 어구를 가리고 발송해 동기 세 명과 자신의 정신력을 관리한다. [여섯 주의 편지](../Planning/Letters.md)에 인물과 분기별 줄거리가 있다. 화면 배치와 그림 연결은 [편지 화면](LetterGame.md)을 따른다.
 
 ## 시작과 연결
 
-- `Assets/00.Scenes/NightPost.unity`를 열어 재생한다. 기본 Main 씬과 독립적으로 작업한다. Windows 빌드는 `Assets/01.Scripts/Editor/NightPostBuild.cs`의 메뉴 `Magic Post/Build Windows x64`를 쓴다. 출력은 `Builds/NightPost/NightPost.exe`다.
+- `Assets/00.Scenes/NightPost.unity`를 열어 재생한다. 기본 Main 씬과 독립적으로 작업한다. 제출용 화면은 [편지 화면](LetterGame.md)의 Main과 Play 씬이다. Windows 빌드는 `Assets/01.Scripts/Editor/NightPostBuild.cs`의 메뉴 `Magic Post/Build Windows x64`를 쓰며 빌드 목록에 켜진 씬을 담는다. 출력은 `Builds/NightPost/NightPost.exe`다.
 - `Assets/01.Scripts/MagicPost/PostDeskController.cs`에 편지 JSON, View, 배경음과 세 효과음 Cue를 연결한다. `Assets/02.Prefabs/Manager/AudioManager.prefab`과 `Assets/06.Audio/MagicPost/`를 사용한다. 배경음은 처음부터 반복하며 편지 열기, 가리기와 복원, 발송 때 각 효과음을 한 번 재생한다.
 - `Assets/01.Scripts/MagicPost/PostDeskView.cs`는 주차와 번호, 정신력, 편지와 결과를 그린다. EventSystem은 프로젝트 Input System의 UI/Point와 UI/Click을 쓴다. 버튼은 씬에서 Begin, Toggle(0~5), Send, Continue에 연결한다.
 

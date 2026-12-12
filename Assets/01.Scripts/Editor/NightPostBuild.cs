@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -10,7 +11,7 @@ public static class NightPostBuild
     {
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
-            scenes = new[] { "Assets/00.Scenes/NightPost.unity" },
+            scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
             target = BuildTarget.StandaloneWindows64,
             locationPathName = "Builds/NightPost/NightPost.exe"
         });

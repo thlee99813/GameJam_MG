@@ -25,14 +25,14 @@ BGM·환경음·효과음을 한 곳에서 재생하고 버스별 볼륨을 관�
 
 ## 씬 배치·연결
 
-- `Assets/02.Prefabs/Manager/AudioManager.prefab`을 첫 씬에 둔다. `Assets/00.Scenes/Main.unity`에는 아직 없다.
+- `Assets/02.Prefabs/Manager/AudioManager.prefab`을 첫 씬에 둔다. `Assets/00.Scenes/Main.unity`와 `Assets/00.Scenes/Play.unity`에 있다. `Assets/00.Scenes/NightPost.unity`에도 있지만 빌드에 들어가지 않는다.
 - 프리팹에 `Assets/06.Audio/Mixers/GameAudioMixer.mixer`와 세 그룹, 타이핑 효과음 Cue가 연결돼 있다. AudioSource는 비어 있으며 실행 시 자동 생성된다.
 - 믹서에 `MasterVolume` · `BgmVolume` · `SfxVolume` · `AmbientVolume`이 노출돼 있어야 볼륨이 적용된다. 현재 네 개 모두 있다.
-- Cue 에셋은 `Assets/06.Audio/Ambient/`, `Assets/06.Audio/SFX/`에 있다. 클립 일부는 비공개 서브모듈 `Assets/06.Audio/Licensed`에 있을 수 있다.
+- Cue 에셋은 `Assets/06.Audio/Ambient/`, `Assets/06.Audio/SFX/`에 있다. 게임의 배경음, 봉투, 펜, 도장은 `Assets/06.Audio/MagicPost/`, 되돌리기, 정신력 감소, 무너짐, 게임오버는 `Assets/06.Audio/Game/`에 있다. 클립 일부는 비공개 서브모듈 `Assets/06.Audio/Licensed`에 있을 수 있다.
 
 ## 의존
 
-- 쓰는 곳: [씬 전환](SceneTransition.md), [대화](Dialogue.md), [컷씬](Cutscene.md)
+- 쓰는 곳: [편지 화면](LetterGame.md), [별빛 우편국](MagicPost.md), [씬 전환](SceneTransition.md), [대화](Dialogue.md), [컷씬](Cutscene.md)
 
 ## 미정
 

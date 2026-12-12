@@ -1,0 +1,79 @@
+# 편지 화면
+
+> 코드·에셋 기준. 실제로 확인한 것은 [확인 상태](#확인-상태)에 따로 적는다.
+
+## 목적
+
+타이틀(Main)과 플레이(Play) 씬에서 [별빛 우편국](MagicPost.md)의 규칙을 화면으로 보여 준다. 정신력, 분기, 결말 계산은 `PostSession`이 맡고 이 화면은 결과만 표시한다.
+
+## 글 바꾸는 법
+
+1. `Assets/08.Data/MagicPost.json`을 UTF-8로 열어 고치고 저장한다. 항목의 뜻은 [여섯 주의 편지](../Planning/Letters.md#글을-고칠-때)에 있다.
+2. Unity로 돌아와 `Assets/00.Scenes/Main.unity`에서 Play를 누른다.
+
+- 문법이 틀리거나 필요한 항목이 비면 "편지 파일을 읽지 못했다" 화면이 나온다. 원인은 Console에 남는다.
+- 게임 제목은 `Assets/08.Data/Letters/LetterAssetSet.asset`의 `Game Title`에서 바꾼다.
+- 동기의 지역 이름은 `Assets/01.Scripts/Letter/Editor/LetterSceneBuilder.cs`의 `regions`와 Play 씬의 `Character_*/Region`에 있다.
+
+## 소리 바꾸는 법
+
+| 소리 | Cue | 나오는 때 |
+| --- | --- | --- |
+| 배경음 | `Assets/06.Audio/MagicPost/NightPost.asset` | 타이틀과 플레이. 씬이 바뀌면 처음부터 다시 나온다 |
+| 봉투 | `Assets/06.Audio/MagicPost/Envelope.asset` | 편지가 올라올 때, 결말 장을 넘길 때 |
+| 펜 | `Assets/06.Audio/MagicPost/Pen.asset` | 어구를 가릴 때 |
+| 도장 | `Assets/06.Audio/MagicPost/Stamp.asset` | 보낼 때 |
+| 되돌리기 | `Assets/06.Audio/Game/Cue_Unmark.asset` | 가린 어구를 되돌릴 때 |
+| 정신력 감소 | `Assets/06.Audio/Game/Cue_SanityDown.asset` | 직원이나 동기의 정신력이 깎일 때 |
+| 무너짐 | `Assets/06.Audio/Game/Cue_Break.asset` | 직원이나 동기의 정신력이 0이 될 때. 정신력 감소 대신 나온다 |
+| 게임오버 | `Assets/06.Audio/Game/Cue_GameOver.asset` | 직원이 쓰러진 뒤 첫 장. 배경음은 멈춘다 |
+
+- 같은 이름의 소리 파일로 덮어쓰면 바로 바뀐다. 볼륨과 음높이는 Cue에서 고친다.
+- `Assets/06.Audio/Game/`은 `.wav`, `.ogg`, `.mp3`를 이름으로 찾아 연결한다. 형식을 바꾼 직후에는 몇 초 기다리거나 `Tools > Letter > Sync Assets`를 누른다. 파일이 없으면 연결을 그대로 두고 경고한다.
+
+## 진입점
+
+- `Assets/01.Scripts/Letter/LetterPlayController.cs`: `PostSession`을 만들고 편지, 결과, 결말 순서를 이끈다.
+- `Assets/01.Scripts/Letter/LetterTitleController.cs`: 타이틀의 시작과 끝내기.
+- `Assets/01.Scripts/Letter/LetterAssetSet.cs`: 글, 그림, 소리를 모은 연결표. `LoadStory()`가 글을 읽고 검사한다.
+- `Assets/01.Scripts/Letter/LetterPaperView.cs`: 어구 여섯 개와 서술어를 줄에 맞춰 놓고 편지의 움직임을 보여 준다.
+
+## 동작
+
+1. 시작을 누르면 플레이 씬으로 넘어간다. 주차가 바뀌면 주차를 알린다.
+2. 편지가 올라오면 어구를 눌러 가리거나 되돌린다. 직원과 받는 동기가 잃을 양을 막대와 숫자로 미리 보여 준다. 받는 동기의 액자를 밝힌다.
+3. 첫 편지에는 조작 안내를, 본부나 가족에게 가는 편지에는 답장이 달라진다는 안내를 보여 준다.
+4. 도장이나 보내기를 누르면 한 번만 보내고 결과 글을 보여 준다. 연락이 끊긴 동기의 차례에는 반송 글만 나온다.
+5. 끝나면 동기별 결말을 얼굴과 함께 한 장씩 보여 준다. 직원이 쓰러졌으면 게임오버 글이 먼저 나온다.
+6. 마지막 장에서 다시 하기는 플레이 씬을 새로 열고, 타이틀로는 타이틀로 돌아간다.
+
+- 정신력이 절반 이하면 지친 얼굴, 0이면 그림자 얼굴을 쓴다.
+- 중간 저장은 없다.
+
+## 화면 배치와 그림 규칙
+
+- 왼쪽에 직원, 가운데에 편지, 오른쪽에 하루, 소라, 이슬의 얼굴과 정신력이 있다.
+- 기준 화면은 1920×1080이다. 그림은 칸 수대로 저장하고 2배로 키워 도트 한 칸이 화면의 2픽셀이 된다. 확대 비율은 정수만 쓰고 Point 필터로 선명하게 보인다.
+- 직원(`Hero`)은 원본 그림(Ref98)에서 배경만 오려내고 Pixel Snapper만 거친 도트다. 얼굴을 다시 그리지 않는다.
+- `_Tired`와 `_Broken`은 새로 그린 그림이 아니라 기본 그림의 색과 그늘을 바꾼 것이다.
+- 책상, 편지지, 봉투, 펜, 도장, 액자, 버튼은 `Assets/04.Art/Textures/PostOffice/`에 있다.
+
+## 씬 배치·연결
+
+- 빌드 목록에는 `Assets/00.Scenes/Main.unity`와 `Assets/00.Scenes/Play.unity`가 순서대로 있다. `Magic Post/Build Windows x64` 메뉴가 이 목록으로 `Builds/NightPost/NightPost.exe`를 만든다.
+- 두 씬 모두 `AudioManager`, `GameInputManager`, `SceneTransitionManager` 프리팹이 있다. 뒤의 둘과 `LetterWord`, `LetterCharacter` 프리팹은 `Assets/02.Prefabs/Letter/`에 있다.
+- 동기 칸의 순서는 `MagicPost.json`의 `friends` 순서(하루, 소라, 이슬)와 같아야 한다. 얼굴은 `Assets/04.Art/Textures/Characters/`의 `Haru`, `Sora`, `Iseul`과 `_Tired`, `_Broken`이다. 직원은 같은 폴더의 `Hero`를 쓴다.
+- `Assets/01.Scripts/Letter/Editor/LetterAssetSync.cs`가 정해진 이름의 그림, 소리, 글을 연결표에 자동으로 넣는다.
+- `Tools > Letter > Build Scenes`(`Assets/01.Scripts/Letter/Editor/LetterSceneBuilder.cs`)는 두 씬의 UI와 편지 프리팹을 새로 만든다. **손으로 고친 배치가 사라진다.**
+
+## 의존
+
+- [별빛 우편국](MagicPost.md), [오디오](Audio.md), [씬 전환](SceneTransition.md), [공용 입력](Input.md). 움직임에는 DOTween, 글자에는 TextMesh Pro를 쓴다.
+- 한글이 단어 중간에서 끊기지 않으려면 `Assets/TextMesh Pro/Resources/TMP Settings.asset`의 `Use Modern Line Breaking`이 켜져 있어야 한다.
+
+## 확인 상태
+
+- 에디터와 확인용 Windows 빌드에서 확인: 모두 가리기(6통째 게임오버), 안 가리기(12통 발송, 6통 반송, 연락 두절 결말), 세 명을 모두 살린 완주, 공개 2번·1번·0번 결말, 다시 하기, 타이틀로, 끝내기. 마우스는 가상 마우스로 조작했고 화면은 1920×1080과 1280×720이다.
+- 소리는 재생되는 때와 출력 신호만 확인했다.
+- 글이 비거나 문법이 틀리거나 필요한 항목이 빠졌을 때의 안내 화면은 에디터에서만 확인했다.
+- 미검증: 사람이 처음부터 끝까지 해 보기, 소리를 직접 듣기, 다른 PC에서 실행하기.

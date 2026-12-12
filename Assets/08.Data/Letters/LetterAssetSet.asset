@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6c9c843d0c3ff74b962f354d8b54a60, type: 3}
+  m_Name: LetterAssetSet
+  m_EditorClassIdentifier: Assembly-CSharp::LetterAssetSet
+  _gameTitle: "\uBCC4\uBE5B \uC6B0\uD3B8\uAD6D"
+  _story: {fileID: 4900000, guid: 187e81cf5df5d4541aa4dc450288003c, type: 3}
+  _sprites:
+  - name: Desk
+    sprite: {fileID: 21300000, guid: ba295de6c37544e468d0f68ed123ae0f, type: 3}
+  - name: LetterPaper
+    sprite: {fileID: 21300000, guid: cb11e65f74fc3d14185b110947a55be0, type: 3}
+  - name: Envelope
+    sprite: {fileID: 21300000, guid: 89a0907fbff902b4491e655581980bf2, type: 3}
+  - name: Stamp
+    sprite: {fileID: 21300000, guid: ee0efc78f1a54714cb31c6506a598f69, type: 3}
+  - name: StampMark
+    sprite: {fileID: 21300000, guid: bace4cbd99946dc4c858f3227bb1d64e, type: 3}
+  - name: Pen
+    sprite: {fileID: 21300000, guid: f1692e53528ce3743925467a53dd0f37, type: 3}
+  - name: PortraitFrame
+    sprite: {fileID: 21300000, guid: f0ff395be24c04a429c53196406c48c1, type: 3}
+  - name: Title
+    sprite: {fileID: 21300000, guid: f652ac99393e5af42959ee75ae2233f9, type: 3}
+  - name: Panel
+    sprite: {fileID: 21300000, guid: 7338a801f37dce241bf3bebf4421efcb, type: 3}
+  - name: Button
+    sprite: {fileID: 21300000, guid: 12bfce121773b5e44ba667035281712b, type: 3}
+  - name: ButtonHover
+    sprite: {fileID: 21300000, guid: 96148c4c80f461b46bd36ada4d8b4912, type: 3}
+  _portraits:
+  - id: hero
+    normal: {fileID: 21300000, guid: 9968327b228897a48825384a56b36127, type: 3}
+    tired: {fileID: 21300000, guid: 717531a473cbcbc4cb9234b2f3428d27, type: 3}
+    broken: {fileID: 21300000, guid: b671bcc419ca62c4cbc948065d49cd67, type: 3}
+  - id: haru
+    normal: {fileID: 21300000, guid: bd46c8e9781a3ff49b0f111d79f8bf38, type: 3}
+    tired: {fileID: 21300000, guid: 35b8bb9c3330ec749b6497eb82cd128a, type: 3}
+    broken: {fileID: 21300000, guid: b101acf9c1b5cff459b1ac405d6d28be, type: 3}
+  - id: sora
+    normal: {fileID: 21300000, guid: bb66d19f44a1d364cab69a9500560cf2, type: 3}
+    tired: {fileID: 21300000, guid: 1b3c91100d9f77948a104ecd8cae324a, type: 3}
+    broken: {fileID: 21300000, guid: f54238be76deff94b9841b58b0d6ba99, type: 3}
+  - id: iseul
+    normal: {fileID: 21300000, guid: c6a7db0d4e5f8154f9fb66dd9efbf991, type: 3}
+    tired: {fileID: 21300000, guid: f4ab024484c201940b8ebf8a8a36567a, type: 3}
+    broken: {fileID: 21300000, guid: fca9879f93207e04db8d6cdc6a8e2f07, type: 3}
+  _mark: {fileID: 11400000, guid: 233330bd704839744889098eaba79fed, type: 2}
+  _unmark: {fileID: 11400000, guid: 97a1c8644055d5e4e829c77c82695665, type: 2}
+  _stamp: {fileID: 11400000, guid: 4d0797f904334fc4d87b35afd290c209, type: 2}
+  _envelope: {fileID: 11400000, guid: eab52778cf6be5f4d9c4cbdc6a3285a2, type: 2}
+  _sanityDown: {fileID: 11400000, guid: 55368216c7e832f41b6551a94dff590b, type: 2}
+  _break: {fileID: 11400000, guid: c506aac2a5df32d4f98a4a49c6878a6b, type: 2}
+  _gameOver: {fileID: 11400000, guid: 2d90b049701784347b7f5e4ada58b64a, type: 2}
+  _bgm: {fileID: 11400000, guid: 803bfd1bb5ce76f4c876b41a3655b92a, type: 2}

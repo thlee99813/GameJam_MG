@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>마법소녀 우체국 기획서</title>
+<title>별빛 우편국 기획서</title>
 <style>
 /* 낡은 우체국 창구: 남색 목재 바탕 위에 흰 편지지, 황동과 봉랍으로만 강조한다. */
 :root{color-scheme:dark;--wood:#131c30;--wood2:#1c2943;--line:#3a4b6e;--ink:#eef2fa;--soft:#b4c1da;--sky:#8fc1ee;--paper:#f6f5f1;--pen:#1a2338;--brass:#e0b45c;--seal:#b3262c}
@@ -30,9 +30,8 @@ p{margin:0}
 #scene img,#scene video{position:absolute;image-rendering:pixelated;display:block}
 #bg,#loop{inset:0;width:100%;height:100%}
 #loop{clip-path:inset(0 0 1px)} /* 영상 하단의 디코딩 오류가 보이는 한 줄은 원본 PNG로 유지한다. */
-/* 배경 556×216칸과 상반신 256×256칸을 같은 배율로 겹치고, 카운터 윗선(202칸)에서 자른다. */
-#bust{position:absolute;left:calc(48/556*100%);top:0;width:calc(256/556*100%);height:calc(202/216*100%);overflow:hidden}
-#scene #bust img{width:100%;height:auto;left:0;top:0}
+/* 배경(1112×432 기준) 위에 주인공 216×290를 1배로 놓아 화면의 8분의 1쯤 차지하게 한다. 아래는 카운터 윗선에 맞춘다. */
+#scene #bust{left:20%;top:calc((404 - 290)/432*100%);width:calc(216/1112*100%);height:calc(290/432*100%)}
 .art-tools{display:flex;justify-content:flex-end;margin-top:10px;font-size:15px;color:var(--soft)}
 .art-tools button{border:1px solid var(--line);border-radius:4px;background:var(--wood2);color:var(--ink);font:inherit;padding:4px 12px;cursor:pointer}
 .art-tools button:hover{border-color:var(--brass)}
@@ -91,15 +90,15 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
 <body>
 <header class="band top">
   <div class="title">
-    <h1>마법소녀들의 편지를 검열한다</h1>
-    <p class="key"><span>게임 제목 미정</span><span><span class="tag fix">확정</span> 정해진 내용</span><span><span class="tag idea">제안</span> 아직 정하지 않은 내용</span></p>
+    <h1>별빛 우편국</h1>
+    <p class="key"><span>마법소녀들의 편지를 검열한다</span></p>
   </div>
   <div class="hero">
     <div class="art">
       <div id="scene">
         <img id="bg" src="PostOffice.png" width="2780" height="1080" alt="창문으로 저녁빛이 드는 우체국의 편지함과 황동 벨이 놓인 카운터">
         <video id="loop" src="PostOffice.mp4" muted playsinline loop preload="none" aria-hidden="true" hidden></video>
-        <div id="bust"><img src="HeroineBust.png" width="512" height="512" alt="푸른 머리에 봉랍 장식을 단 주인공의 상반신"></div>
+        <img id="bust" src="HeroineBust.png" width="216" height="290" alt="푸른 머리에 봉랍 장식을 단 주인공이 카운터 뒤에 서 있다">
         <p id="wait" role="status" hidden></p>
       </div>
       <div class="art-tools">
@@ -128,28 +127,27 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
 
 <section class="band">
   <h2>가리면 내 정신력이 깎인다 <span class="tag fix">확정</span></h2>
-  <p class="lead">안 가리면 편지를 받는 사람의 정신력이 깎인다. 받는 사람이 본부나 가족이면, 정신력 대신 스토리 분기가 달라진다.<br>한번 깎인 정신력은 나도 받는 사람도 돌아오지 않는다. 편지의 단어를 눌러서 가려 보자.</p>
+  <p class="lead">어구 하나를 가리면 내 정신력이 1, 가리지 않으면 받는 동기의 정신력이 1 깎인다. 나는 36, 세 명은 각각 16에서 시작한다.<br>한번 깎인 정신력은 돌아오지 않는다. 편지의 어구를 눌러서 가려 보자.</p>
   <div class="desk">
     <div class="letter">
-      <div class="addr"><span>보낸 사람 <strong>루나</strong></span><span>받는 사람 <strong>엄마</strong></span></div>
+      <div class="addr"><span>보낸 사람 <strong>하루</strong></span><span>받는 사람 <strong>가족</strong></span></div>
       <div class="words" id="words"></div>
-      <p class="hint">엄마는 가족이라 정신력이 깎이지 않는다. 어디를 가리느냐에 따라 분기가 달라지는 예시다.<br>제안: 마지막 서술어는 가릴 수 없다.</p>
+      <p class="hint">5주차에 실제로 나오는 편지다. 본부와 가족은 정신력이 깎이지 않는다.<br>마지막 서술어는 가릴 수 없다.</p>
     </div>
     <div class="out" aria-live="polite">
-      <h3>내 정신력 소모 <span class="tag idea">제안</span></h3>
+      <h3>내 정신력 소모</h3>
       <p class="cost" id="cost">0</p>
       <p class="sum" id="sum"></p>
-      <h3>엄마가 받아들이는 내용 <span class="tag idea">제안</span></h3>
+      <h3>보낸 직후의 결과</h3>
       <p class="mom" id="mom"></p>
       <button class="reset" id="reset" type="button">모두 되돌리기</button>
     </div>
   </div>
-  <p class="lead" style="margin-top:22px;margin-bottom:0"><span class="tag idea">제안</span> 내 정신력 소모 = 가린 글자 수 × 단어 무게. 평범한 단어는 1, 감정이나 비밀은 2.</p>
 </section>
 
 <section class="band" style="padding-top:0">
-  <h2>어디를 가리느냐에 따라 결과가 바뀐다 <span class="tag idea">제안</span></h2>
-  <p class="lead">엄마에게 가는 편지의 분기 예시 네 가지다. 누르면 위 편지에 그대로 적용된다.</p>
+  <h2>‘무엇을’을 가리면 다음 주 답장이 바뀐다 <span class="tag fix">확정</span></h2>
+  <p class="lead">본부나 가족에게 보내는 편지에서만 갈린다. 누르면 위 편지에 그대로 적용된다.</p>
   <div class="rows" id="rows"></div>
 </section>
 
@@ -157,89 +155,63 @@ button.w:focus-visible,.row:focus-visible,.reset:focus-visible{outline:3px solid
   <h2>편지는 이 안에서만 오간다 <span class="tag fix">확정</span></h2>
   <p class="lead">보내는 사람과 받는 사람은 세 명, 본부, 가족뿐이다. 나는 지켜보며 검열할 뿐, 이야기에는 등장하지 않는다.<br>세 명 중 누군가의 정신력이 0이 되면, 그 사람이 이끌던 스토리가 끊기고 분기가 달라진다.</p>
   <ul class="list two three">
-    <li><h3>상대 세 명</h3><p>세 명은 마법소녀 학교를 함께 졸업한 동기 사이다. 각자 다른 지역에서 임무를 수행한다. 이미지로 나오고, 답장도 보내고 서로 편지도 주고받는다.</p></li>
+    <li><h3>하루, 소라, 이슬</h3><p>마법소녀 학교를 함께 졸업한 동기다. 각자 다른 지역에서 일한다. 이미지로 나오고 서로 편지도 주고받는다.</p></li>
     <li><h3>마법소녀 본부</h3><p>글로만 나온다. 정신력이 없는 대신 분기가 달라진다.</p></li>
     <li><h3>가족</h3><p>글로만 나온다. 정신력이 없는 대신 분기가 달라진다.</p></li>
   </ul>
 </section>
 
 <section class="band">
-  <h2>첫 프로토타입은 편지 한 통 <span class="tag idea">제안</span></h2>
-  <p class="lead">편지 1통을 먼저 만들고, 이어서 1주차 3통을 게임오버까지 연결한다.</p>
-  <ol class="list two">
-    <li><h3>먼저, 편지 1통</h3><p>편지를 읽고 단어를 가려 보내면 정신력이 깎인다. 가리는 손맛과 결과가 달라지는 재미를 확인한다.</p></li>
-    <li><h3>이어서, 1주차 3통</h3><p>편지 3통이 차례로 이어지고, 내 정신력이 0이 되면 게임오버가 나온다.</p></li>
-  </ol>
+  <h2>세 명의 이야기 <span class="tag fix">확정</span></h2>
+  <ul class="list two three">
+    <li><h3>하루</h3><p>솔섬 등대에서 기억을 태워 뱃길을 밝힌다. 아빠 이름마저 잊을까 두렵다.</p></li>
+    <li><h3>소라</h3><p>규칙에 엄격한 밤열차 검표원이다. 표 없는 그림자 아이를 만나 처음으로 보고를 망설인다.</p></li>
+    <li><h3>이슬</h3><p>설산의 긴 겨울을 지킨다. 꽃을 본 적 없는 동생에게 봄을 보여 주고 싶다.</p></li>
+  </ul>
+  <p class="lead note" style="margin-bottom:0">본부와 가족에게 보낸 두 통에서 비밀을 몇 번 공개했는지에 따라 결말이 갈린다. 정신력이 0이 된 사람과는 연락이 끊긴다.</p>
 </section>
 
 <section class="band alt">
   <h2>13일 오전 10시까지 둘이 만든다 <span class="tag fix">확정</span></h2>
-  <p class="lead">팀원은 홍찬영, 이태환이다. 마감은 2026년 12월 13일 오전 10시다.<br>둘 다 개발한다. 한 명은 아트를, 한 명은 음악을 함께 맡는다. 개발은 스토리 쪽과 그 외 쪽으로 나눠 따로 만든다.</p>
+  <p class="lead">팀원은 홍찬영, 이태환이다. 마감은 2026년 12월 13일 오전 10시다.<br>둘 다 개발한다. 이태환은 아트를, 홍찬영은 음악을 함께 맡는다. 개발은 스토리 쪽과 그 외 쪽으로 나눠 따로 만든다.</p>
   <h3>맡을 일 <span class="tag fix">확정</span></h3>
   <ul class="list two">
-    <li><h3>개발+아트</h3><p>개발: 편지 화면, 단어 가리기, 보내기, 정신력, 타이틀·게임오버<br>그림: 책상, 편지지, 주인공, 동기 세 명</p></li>
-    <li><h3>개발+음악</h3><p>개발: 편지 데이터, 주차 진행, 스토리 분기, 결말<br>그 외: 편지 18통 글, 효과음, 배경음, 빌드·업로드</p></li>
+    <li><h3>이태환: 개발+아트</h3><p>개발: 편지 화면, 단어 가리기, 보내기, 정신력, 타이틀·게임오버<br>그림: 책상, 편지지, 주인공, 동기 세 명</p></li>
+    <li><h3>홍찬영: 개발+음악</h3><p>개발: 편지 데이터, 주차 진행, 스토리 분기, 결말<br>그 외: 편지 18통 글, 효과음, 배경음, 빌드·업로드</p></li>
   </ul>
-  <h3 style="margin-top:36px">두 사람이 먼저 맞출 것 <span class="tag idea">제안</span></h3>
-  <p class="lead" style="margin-bottom:14px">이 세 가지를 먼저 정하면 서로 기다리지 않고 따로 만들 수 있다.</p>
-  <ul class="list two three">
-    <li><h3>편지 데이터에 들어갈 항목</h3><p>스토리 쪽이 화면 쪽에 넘긴다.</p></li>
-    <li><h3>보낸 뒤에 넘길 내용</h3><p>어떤 편지에서 어떤 단어를 가렸는지, 화면 쪽이 스토리 쪽에 넘긴다.</p></li>
-    <li><h3>정신력이 0이 된 사람</h3><p>알리는 방법을 정해, 화면 쪽이 스토리 쪽에 알린다.</p></li>
-  </ul>
-  <p class="lead note" style="margin-bottom:0">화면 쪽은 시험용 편지 1통으로, 스토리 쪽은 가린 결과를 직접 넣어 보며 확인한다. 씬과 프리팹도 나눠서 같은 파일을 동시에 고치지 않는다.</p>
-  <h3 style="margin-top:36px">시간표 <span class="tag idea">제안</span></h3>
-  <table class="plan">
-    <thead><tr><th scope="col">목표 시각</th><th scope="col">개발+아트</th><th scope="col">개발+음악</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">12일 16시</th><td colspan="2" data-l="둘이 함께">함께 위의 세 가지 정하기</td></tr>
-      <tr><th scope="row">12일 19시</th><td data-l="개발+아트">편지 1통을 읽고 가리고 보내면 정신력이 깎인다</td><td data-l="개발+음악">편지 데이터, 동기 세 명 설정, 6주차 줄거리</td></tr>
-      <tr><th scope="row">12일 23시</th><td data-l="개발+아트">게임오버, 타이틀, 책상과 편지지 그림</td><td data-l="개발+음악">1주차 편지 3통, 주차 진행. 둘을 합쳐 1주차를 끝까지 플레이한다</td></tr>
-      <tr><th scope="row">13일 2시</th><td data-l="개발+아트">동기 세 명 그림, 다시 하기</td><td data-l="개발+음악">분기, 나머지 편지, 결말</td></tr>
-      <tr><th scope="row">13일 8시</th><td data-l="개발+아트">그림 넣기와 화면 고치기</td><td data-l="개발+음악">소리 넣기, 빌드</td></tr>
-      <tr><th scope="row">13일 9시</th><td data-l="개발+아트">처음부터 끝까지 플레이</td><td data-l="개발+음악">업로드하고 내려받아 실행</td></tr>
-    </tbody>
-  </table>
-  <p class="lead note" style="margin-bottom:0">12일 23시에 늦어지고 있으면 6주차(18통)를 4주차(12통)로 줄일지 정한다.</p>
 </section>
 
 <section class="band">
-  <h2>아직 정할 것</h2>
-  <ul class="list two">
-    <li><h3>게임 제목</h3><p>미정이다.</p></li>
-    <li><h3>주인공 이름</h3><p>미정이다.</p></li>
-    <li><h3>세 명의 이름, 성격, 지역</h3><p>모두 미정이다.</p></li>
-    <li><h3>담당</h3><p>홍찬영과 이태환 중 누가 어느 쪽을 맡을지 정한다.</p></li>
-    <li><h3>받는 동기의 정신력</h3><p>얼마로 시작하고, 안 가린 단어마다 얼마나 깎이는지 정한다.</p></li>
-    <li><h3>내 정신력의 시작값</h3><p>얼마로 시작할지 정한다.</p></li>
-    <li><h3>결과를 보여 주는 때</h3><p>편지를 보낸 결과를 언제 보여 줄지 정한다.</p></li>
-    <li><h3>양심의 충돌</h3><p>일단 두고 본다. 넣을지는 나중에 정한다.</p></li>
-    <li><h3>주제 <span class="tag idea">제안</span></h3><p>모든 이득에는 대가가 있다.</p></li>
+  <h2>제출 전에 남은 일</h2>
+  <ul class="list two three">
+    <li><h3>직접 해 보기</h3><p>두 명 모두 빌드한 게임을 처음부터 끝까지 해 본다.</p></li>
+    <li><h3>소리 듣기</h3><p>배경음과 효과음의 크기를 귀로 확인한다.</p></li>
+    <li><h3>제출하기</h3><p>제출할 곳을 정해 올리고, 내려받아 실행해 본다.</p></li>
   </ul>
 </section>
 
 <script>
 {
-const WORDS=[['누가','루나가',1],['언제','어젯밤',1],['어디서','옥상에서',2],['무엇을','마법봉을',1],['어떻게','울면서',2],['왜','무서워서',2]];
-const CASES=[['',[],'다 알게 되어 큰 충격을 받는다'],['옥상에서',[2],'걱정하지만 어디로 가야 할지 모른다'],['울면서, 무서워서',[4,5],'단순한 사고로 여긴다'],['루나가',[0],'다른 아이 얘기로 오해한다']];
+const WORDS=[['언제','오늘 아침',1],['어디서','등대에서',1],['누가','내가',1],['왜','기억이 흐려져',1],['어떻게','한참 만에',1],['무엇을','아빠 이름을',1]];
+const CASES=[['‘아빠 이름을’을 남긴다',[],'아빠는 가게 문을 일찍 닫고 묵은 사진첩을 꺼냈다.'],['‘아빠 이름을’을 가린다',[5],'아빠는 딸이 오랜만에 고향 생각을 했다며 웃었다.']];
 const $=id=>document.getElementById(id),hid=new Set();
-const price=i=>WORDS[i][1].length*WORDS[i][2];
+const price=i=>WORDS[i][2];
 const total=a=>a.reduce((n,i)=>n+price(i),0);
-$('words').innerHTML=WORDS.map((w,i)=>`<button class="w" type="button" data-i="${i}"><b>${w[1]}</b><span>${w[0]}</span></button>`).join('')+'<div class="w verb"><b>부러뜨렸다</b><span>서술어</span></div>';
-$('rows').innerHTML=CASES.map((c,i)=>`<button class="row" type="button" data-c="${i}"><strong>${c[0]||'아무것도 안 가림'}</strong><em>−${total(c[1])}</em><span>${c[2]}</span></button>`).join('').replace('−0','0');
+$('words').innerHTML=WORDS.map((w,i)=>`<button class="w" type="button" data-i="${i}"><b>${w[1]}</b><span>${w[0]}</span></button>`).join('')+'<div class="w verb"><b>떠올렸어.</b><span>서술어</span></div>';
+$('rows').innerHTML=CASES.map((c,i)=>`<button class="row" type="button" data-c="${i}"><strong>${c[0]}</strong><em>−${total(c[1])}</em><span>${c[2]}</span></button>`).join('').replace('−0','0');
 const draw=()=>{
   const on=[...hid].sort();
   document.querySelectorAll('button.w').forEach(b=>{const h=hid.has(+b.dataset.i);b.setAttribute('aria-pressed',h);b.setAttribute('aria-label',WORDS[b.dataset.i][0]+' '+WORDS[b.dataset.i][1]+(h?' 가림':''))});
   $('cost').textContent=on.length?'−'+total(on):'0';
-  $('sum').textContent=on.length?on.map(i=>`${WORDS[i][1]} ${WORDS[i][1].length}×${WORDS[i][2]}`).join(' + '):'가린 단어가 없다.';
-  const k=CASES.findIndex(c=>c[1].join()===on.join());
-  $('mom').textContent=k<0?'이 조합의 결과는 아직 정하지 않았다.':CASES[k][2];
+  $('sum').textContent=on.length?`가린 어구 ${on.length}개`:'가린 어구가 없다.';
+  const k=hid.has(5)?1:0;
+  $('mom').textContent=CASES[k][2];
   document.querySelectorAll('.row').forEach((r,i)=>r.setAttribute('aria-current',i===k));
 };
 $('words').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;hid.has(i)?hid.delete(i):hid.add(i);draw()};
 $('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;hid.clear();CASES[b.dataset.c][1].forEach(i=>hid.add(i));draw()};
 $('reset').onclick=()=>{hid.clear();draw()};
-hid.add(2);draw();
+draw();
 
 // 원본 한 장보다 좁은 화면에서만 축소한다.
 const hero=document.querySelector('.hero');

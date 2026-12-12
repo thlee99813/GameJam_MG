@@ -15,3 +15,17 @@
 - 정신력이 0이 된 동기와는 연락이 끊긴다. 우편국 직원의 정신력이 바닥나면 그날 업무가 끝난다.
 
 제작 홍찬영, 이태환
+
+## 화면
+
+![타이틀](Screenshots/01_Title.png)
+
+![어구를 가리는 화면](Screenshots/02_Censor.png)
+
+![편지를 받는 동기가 표시된 화면](Screenshots/03_Receiver.png)
+
+![6주차 화면](Screenshots/04_LateGame.png)
+
+아래 사진에는 결말이 나온다.
+
+![하루의 결말](Screenshots/05_Ending.png)

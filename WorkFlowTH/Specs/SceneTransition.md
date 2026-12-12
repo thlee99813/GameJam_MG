@@ -28,11 +28,12 @@
 
 ## 씬 배치·연결
 
-- 첫 씬에 `SceneTransitionManager` 하나를 둔다. 준비된 프리팹이 없고 `Assets/00.Scenes/Main.unity`에도 아직 없다.
+- 첫 씬에 `SceneTransitionManager` 하나를 둔다. 프리팹은 `Assets/02.Prefabs/Letter/SceneTransitionManager.prefab`이고 `Assets/00.Scenes/Main.unity`와 `Assets/00.Scenes/Play.unity`에 있다.
 - 매니저는 기본값으로 씬이 바뀌어도 남는다. `_fadeView`도 함께 남도록 매니저 자식 Canvas에 둔다. 씬에 따로 두면 첫 전환 후 참조가 끊긴다.
 - FadeView는 시작할 때 alpha 1이다. 매니저의 `_fadeView`에 연결하지 않고 켜 두면 검은 화면이 그대로 남는다.
-- 전환할 씬은 빌드 프로필에 등록한다. 현재 `Assets/00.Scenes/Main.unity`만 등록돼 있다.
+- 전환할 씬은 빌드 프로필에 등록한다. 현재 `Assets/00.Scenes/Main.unity`와 `Assets/00.Scenes/Play.unity`가 순서대로 등록돼 있다. `Assets/00.Scenes/NightPost.unity`는 등록하지 않았다.
 
 ## 의존
 
+- 쓰는 곳: [편지 화면](LetterGame.md)
 - [오디오](Audio.md), [시간·일시정지](TimePause.md)는 없으면 건너뛴다. 페이드에 DOTween을 쓴다.

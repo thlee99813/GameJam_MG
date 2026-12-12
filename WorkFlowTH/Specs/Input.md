@@ -23,12 +23,12 @@
 
 ## 씬 배치·연결
 
-- 첫 씬에 하나를 둔다. 준비된 프리팹이 없고 `Assets/00.Scenes/Main.unity`에도 아직 없다.
+- 첫 씬에 하나를 둔다. 프리팹은 `Assets/02.Prefabs/Letter/GameInputManager.prefab`이고 `Assets/00.Scenes/Main.unity`와 `Assets/00.Scenes/Play.unity`에 있다.
 - 구독하는 쪽은 `OnEnable`과 `Start`에서 구독을 시도하고 `OnDisable`에서 해제한다. `OnEnable` 시점에는 매니저가 아직 없을 수 있다.
 
 ## 의존
 
-- 쓰는 곳: [대화](Dialogue.md), [컷씬](Cutscene.md)
+- 쓰는 곳: [편지 화면](LetterGame.md)(글 넘기기, 펜 위치), [대화](Dialogue.md), [컷씬](Cutscene.md)
 
 ## 미정
 
