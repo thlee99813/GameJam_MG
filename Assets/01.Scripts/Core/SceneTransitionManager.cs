@@ -84,7 +84,13 @@ public class SceneTransitionManager : Singleton<SceneTransitionManager>
         if (ambientFade != null) yield return ambientFade;
 
         ResetRuntimeState();
-        beforeLoad?.Invoke();
+
+        if (!TryInvokeBeforeLoad(beforeLoad))
+        {
+            if (_fadeView != null) yield return _fadeView.FadeIn(_fadeInDuration).WaitForCompletion();
+            IsTransitioning = false;
+            yield break;
+        }
 
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneNameOrPath);
 
@@ -100,12 +106,46 @@ public class SceneTransitionManager : Singleton<SceneTransitionManager>
             yield return null;
 
         yield return null;
-        SceneLoaded?.Invoke(SceneManager.GetActiveScene());
+        NotifySceneLoaded(SceneManager.GetActiveScene());
 
         if (_fadeView != null)
             yield return _fadeView.FadeIn(_fadeInDuration).WaitForCompletion();
 
         IsTransitioning = false;
+    }
+
+    /// <summary>콜백이 예외를 던져도 전환 코루틴이 끊겨 검은 화면에 갇히지 않게 한다.</summary>
+    private static bool TryInvokeBeforeLoad(Action beforeLoad)
+    {
+        try
+        {
+            beforeLoad?.Invoke();
+            return true;
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception);
+            Debug.LogError("[SceneTransitionManager] beforeLoad에서 예외가 발생해 씬 전환을 취소합니다.");
+            return false;
+        }
+    }
+
+    /// <summary>구독자 하나가 예외를 던져도 나머지 구독자 호출과 페이드 인을 계속한다.</summary>
+    private void NotifySceneLoaded(Scene scene)
+    {
+        if (SceneLoaded == null) return;
+
+        foreach (Action<Scene> handler in SceneLoaded.GetInvocationList())
+        {
+            try
+            {
+                handler(scene);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception);
+            }
+        }
     }
 
     private static void ResetRuntimeState()
