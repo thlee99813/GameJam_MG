@@ -59,13 +59,13 @@
 - 기준 화면은 1920×1080이다. 그림은 칸 수대로 저장하고 2배로 키워 도트 한 칸이 화면의 2픽셀이 된다. 확대 비율은 정수만 쓰고 Point 필터로 선명하게 보인다.
 - 직원(`Hero`)은 원본 그림(Ref98)에서 배경만 오려내고 Pixel Snapper만 거친 도트다. 얼굴을 다시 그리지 않는다.
 - `_Tired`와 `_Broken`은 새로 그린 그림이 아니라 기본 그림의 색과 그늘을 바꾼 것이다.
-- 책상, 편지지, 봉투, 펜, 도장, 액자, 버튼은 `Assets/04.Art/Textures/PostOffice/`에 있다.
+- 편지지, 봉투, 펜, 도장, 액자, 버튼과 타이틀의 밤 배경은 `Assets/04.Art/Textures/PostOffice/`에 있다.
 
-## 주인공 움직임
+## 플레이 배경과 주인공
 
-- `Assets/01.Scripts/Letter/LetterHeroMotionView.cs`가 주인공 그림을 격자로 나눠 숨쉬기, 고개, 머리카락과 리본, 눈 깜빡임을 만든다. 추가 패키지는 없다.
-- 움직이는 위치와 크기는 `Assets/08.Data/Letters/HeroMotion.asset`에서 고친다. 좌표는 `Reference Size`(216×290) 그림의 왼쪽 위에서 잰다.
-- 같은 자세와 비율의 그림은 크기가 달라도 `Assets/04.Art/Textures/Characters/Hero*.png`만 바꾸면 된다. 자세가 다르면 눈과 머리카락의 좌표를 다시 잰다. 화면 크기는 그림 칸 수의 2배라서, 칸 수가 바뀌면 `LetterSpriteSlot`의 배율도 맞춰야 한다.
+- Play 씬의 `PlayCanvas/Screen/Desk`는 `Assets/04.Art/Textures/PostOfficeLoop.png`를 쓴다. 기존 책상 높이에 맞춘 480×270 그림 72장을 왼쪽 위부터 8열 9행으로 배치했다. 배경은 1920×1080에서 4배로 보인다.
+- `Assets/01.Scripts/Letter/LetterBackgroundView.cs`가 화면이 켜질 때 첫 장부터 게임 시간 기준 초당 12장씩 재생한다. 햇빛과 먼지는 6초마다 반복된다. 배경은 클릭을 받지 않는다.
+- 직원은 `Assets/04.Art/Textures/Characters/Hero*.png`의 정지 그림을 쓴다. `Assets/01.Scripts/Letter/LetterCharacterView.cs`가 정신력에 맞춰 그림만 교체한다. 정신력이 줄어도 그림은 흔들리지 않고 막대가 줄어든다.
 
 ## 씬 배치·연결
 
@@ -82,6 +82,7 @@
 
 ## 확인 상태
 
+- Unity 6000.3.23f1 복사본의 Play 모드에서 배경이 6초에 71번에서 0번으로 돌아왔다. 첫 편지를 보내는 동안 직원의 위치가 유지됐다. 1920×1080 렌더에서 직원과 책상 윗선이 맞는 것을 확인했다.
 - 에디터 Play 모드에서 확인: 모두 가리기(5통째 게임오버), 안 가리기, 핵심만 가리기(세 명 생존), 세 갈래 답장, 다시 하기, 타이틀로, 같은 씨앗의 재현, 동기 칸에 숫자와 막대가 없는 것.
 - `PostSession` 코드를 Unity 밖에서 전략마다 2만 판 돌려 결말 12개와 편지 갈래 30개가 모두 나오는 것을 확인했다.
 - Windows 확인용 빌드에서 네 경로를 가상 마우스로 두 판씩 끝까지 진행했다. 창 1920×1080과 1280×720, 전체 화면 1920×1200에서 예외가 없고 소리 재생이 호출됐다.

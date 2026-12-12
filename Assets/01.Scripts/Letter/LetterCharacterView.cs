@@ -6,8 +6,6 @@ using UnityEngine.UI;
 /// <summary>주인공이나 동기 한 명을 보여 준다. 동기는 막대가 없어 얼굴로만 상태를 알린다.</summary>
 public class LetterCharacterView : MonoBehaviour
 {
-    private const float SHAKE_DURATION = 0.45f;
-    private const float SHAKE_STRENGTH = 14f;
     private const float HIGHLIGHT_ALPHA = 0.85f;
     private const float HIGHLIGHT_DURATION = 0.25f;
 
@@ -20,12 +18,10 @@ public class LetterCharacterView : MonoBehaviour
 
     private int _maxSanity;
     private Color _fallbackColor;
-    private Vector2 _portraitPosition;
 
     private void Awake()
     {
         _fallbackColor = _portrait.color;
-        _portraitPosition = _portrait.rectTransform.anchoredPosition;
     }
 
     public void Setup(string displayName, int sanity)
@@ -55,13 +51,6 @@ public class LetterCharacterView : MonoBehaviour
     {
         _bar.AnimateTo(sanity);
         ShowSanity(sanity);
-
-        RectTransform portrait = _portrait.rectTransform;
-        portrait.DOKill();
-        portrait.anchoredPosition = _portraitPosition;
-        portrait.DOShakeAnchorPos(SHAKE_DURATION, new Vector2(SHAKE_STRENGTH, 0f), 18, 0f)
-            .OnComplete(() => portrait.anchoredPosition = _portraitPosition)
-            .SetLink(gameObject);
     }
 
     private void ShowMood(LetterMood mood)
