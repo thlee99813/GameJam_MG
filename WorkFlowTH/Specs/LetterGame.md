@@ -69,7 +69,7 @@
 
 ## 씬 배치·연결
 
-- 빌드 목록에는 `Assets/00.Scenes/Main.unity`와 `Assets/00.Scenes/Play.unity`가 순서대로 있다. `Magic Post/Build Windows x64` 메뉴가 이 목록으로 `Builds/NightPost/NightPost.exe`를 만든다.
+- 빌드 목록에는 `Assets/00.Scenes/Main.unity`와 `Assets/00.Scenes/Play.unity`가 순서대로 있다. `Magic Post/Build Windows x64` 메뉴가 이 목록으로 `Builds/ReturnToMagicalGirls/ReturnToMagicalGirls.exe`를 만든다.
 - 두 씬 모두 `AudioManager`, `GameInputManager`, `SceneTransitionManager` 프리팹이 있다. 뒤의 둘과 `LetterWord`, `LetterCharacter` 프리팹은 `Assets/02.Prefabs/Letter/`에 있다.
 - 동기 칸의 순서는 `MagicPost.json`의 `friends` 순서(하루, 소라, 이슬)와 같아야 한다. 얼굴은 `Assets/04.Art/Textures/Characters/`의 `Haru`, `Sora`, `Iseul`과 `_Tired`, `_Broken`이다. 직원은 같은 폴더의 `Hero`를 쓴다.
 - `Assets/01.Scripts/Letter/Editor/LetterAssetSync.cs`가 정해진 이름의 그림, 소리, 글을 연결표에 자동으로 넣는다.
@@ -84,5 +84,6 @@
 
 - 에디터 Play 모드에서 확인: 모두 가리기(5통째 게임오버), 안 가리기, 핵심만 가리기(세 명 생존), 세 갈래 답장, 다시 하기, 타이틀로, 같은 씨앗의 재현, 동기 칸에 숫자와 막대가 없는 것.
 - `PostSession` 코드를 Unity 밖에서 전략마다 2만 판 돌려 결말 12개와 편지 갈래 30개가 모두 나오는 것을 확인했다.
-- 새 규칙과 주인공 움직임은 Windows 빌드에서 아직 확인하지 않았다. 이전 빌드(16:48)에서는 가상 마우스 조작, 소리 재생, 1920×1080과 1280×720 화면을 확인했다.
+- Windows 확인용 빌드에서 네 경로를 가상 마우스로 두 판씩 끝까지 진행했다. 창 1920×1080과 1280×720, 전체 화면 1920×1200에서 예외가 없고 소리 재생이 호출됐다.
+- 배포용 `Builds/ReturnToMagicalGirls-Win64.zip`은 압축을 풀어 실행되는 것까지 확인했다.
 - 미검증: 사람이 처음부터 끝까지 해 보기, 소리를 직접 듣기, 다른 PC에서 실행하기.

@@ -13,10 +13,10 @@ public static class NightPostBuild
         {
             scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
             target = BuildTarget.StandaloneWindows64,
-            locationPathName = "Builds/NightPost/NightPost.exe"
+            locationPathName = "Builds/ReturnToMagicalGirls/ReturnToMagicalGirls.exe"
         });
         if (report.summary.result != BuildResult.Succeeded)
-            throw new InvalidOperationException($"별빛 우편국 빌드 실패 ({report.summary.result})");
-        Debug.Log($"별빛 우편국 빌드 성공 {report.summary.outputPath}");
+            throw new InvalidOperationException($"Return to Magical Girls 빌드 실패 ({report.summary.result})");
+        Debug.Log($"Return to Magical Girls 빌드 성공 {report.summary.outputPath}");
     }
 }

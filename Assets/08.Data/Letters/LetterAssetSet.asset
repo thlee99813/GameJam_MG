@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6c9c843d0c3ff74b962f354d8b54a60, type: 3}
   m_Name: LetterAssetSet
   m_EditorClassIdentifier: Assembly-CSharp::LetterAssetSet
-  _gameTitle: "\uBCC4\uBE5B \uC6B0\uD3B8\uAD6D"
+  _gameTitle: Return to Magical Girls
   _story: {fileID: 4900000, guid: 187e81cf5df5d4541aa4dc450288003c, type: 3}
+  _balance: {fileID: 4900000, guid: 11fb33623ddf2cc40ba3d9467dddb4ea, type: 3}
   _sprites:
   - name: Desk
     sprite: {fileID: 21300000, guid: ba295de6c37544e468d0f68ed123ae0f, type: 3}

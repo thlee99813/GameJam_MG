@@ -37,6 +37,13 @@ public sealed class PostStory
         }
     }
 
+    /// <summary>본부나 가족에게 가는 편지에 오해했을 때의 결과와 다음 주 답장이 모두 있는지.</summary>
+    public bool HasMisreadText(int index)
+    {
+        int reply = index + friends.Length;
+        return reply < letters.Length && !Missing(letters[index].misreadResult) && ValidText(letters[reply].misread);
+    }
+
     private static bool ValidText(PostText text) =>
         text != null && !Missing(text.verb, text.result) && text.words?.Length == PostText.WORD_COUNT && !Missing(text.words);
 
@@ -62,7 +69,7 @@ public class PostText
 [Serializable]
 public sealed class PostLetter : PostText
 {
-    public string from, to, hiddenResult;
-    public PostText alternate;
+    public string from, to, hiddenResult, misreadResult;
+    public PostText alternate, misread;
     public bool IsOutgoing => to == "본부" || to == "가족";
 }

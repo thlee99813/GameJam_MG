@@ -17,6 +17,7 @@ public static class LetterSceneBuilder
     private const string PLAY_SCENE_PATH = "Assets/00.Scenes/Play.unity";
     private const string PREFAB_FOLDER = "Assets/02.Prefabs/Letter";
     private const string AUDIO_PREFAB_PATH = "Assets/02.Prefabs/Manager/AudioManager.prefab";
+    private const string MOTION_PATH = "Assets/08.Data/Letters/HeroMotion.asset";
     private const string FONT_PATH = "Assets/09.Fonts/PyeojinGothic-Bold SDF.asset";
 
     // 화면 아래에서 책상 윗선까지의 높이. 주인공은 책상 뒤에 선다.
@@ -146,7 +147,7 @@ public static class LetterSceneBuilder
             new Color(0.7f, 0.7f, 0.7f));
         Button send = CreateTextButton("SendButton", root, "보내기", 30f, new Vector2(175f, -462f), new Vector2(160f, 72f));
 
-        TMP_Text guide = CreateLabel("Guide", root, string.Empty, 22f,
+        TMP_Text guide = CreateLabel("Guide", root, "단어를 누르면 가려진다. 다시 누르면 되돌린다.\n도장을 누르면 보낸다.", 22f,
             new Vector2(-175f, -462f), new Vector2(500f, 76f));
         TMP_Text progress = CreateLabel("Progress", root, string.Empty, 32f, new Vector2(-30f, 495f), new Vector2(200f, 56f));
 
@@ -165,7 +166,7 @@ public static class LetterSceneBuilder
         var controller = canvas.AddComponent<LetterPlayController>();
         Connect(controller, ("_assets", Assets), ("_paperView", paper), ("_heroView", hero), ("_weekPanel", week),
             ("_resultPanel", result), ("_endingPanel", ending), ("_progressText", progress),
-            ("_guide", guide.transform.parent.gameObject), ("_guideText", guide), ("_stampButton", stamp), ("_sendButton", send), ("_retryButton", retry),
+            ("_guide", guide.transform.parent.gameObject), ("_stampButton", stamp), ("_sendButton", send), ("_retryButton", retry),
             ("_titleButton", title));
         ConnectArray(controller, "_friendViews", characters);
         ConnectScene(controller, "_titleScene", TITLE_SCENE_PATH);
@@ -208,6 +209,8 @@ public static class LetterSceneBuilder
             new Vector2(0f, DESK_TOP), new Vector2(432f, 580f));
         portrait.rectTransform.pivot = new Vector2(0.5f, 0f);
 
+        Connect(portrait.gameObject.AddComponent<LetterHeroMotionView>(), ("_motion", LoadMotion()));
+
         Image back = CreateImage("Sanity", hero, Panel, new Vector2(0.5f, 0f), new Vector2(0f, 880f), new Vector2(420f, 100f));
         TMP_Text value = CreateText("Value", back.transform, string.Empty, 32f, Cream, new Vector2(0f, 20f),
             new Vector2(380f, 44f), TextAlignmentOptions.Left);
@@ -218,6 +221,43 @@ public static class LetterSceneBuilder
         SetString(view, "_characterId", "hero");
         return view;
     }
+
+    /// <summary>움직임 표가 이미 있으면 손으로 고친 값을 지킨다.</summary>
+    private static LetterHeroMotion LoadMotion()
+    {
+        var motion = AssetDatabase.LoadAssetAtPath<LetterHeroMotion>(MOTION_PATH);
+        if (motion != null) return motion;
+
+        motion = ScriptableObject.CreateInstance<LetterHeroMotion>();
+        motion.eyes = new[]
+        {
+            new LetterEyePart { center = new Vector2(124f, 92f), halfSize = new Vector2(12f, 6f) },
+            new LetterEyePart { center = new Vector2(162f, 82f), halfSize = new Vector2(11f, 6f) }
+        };
+        motion.parts = new[]
+        {
+            CreatePart("묶은 머리", 66f, 50f, 26f, 172f, 34f, 9f, 4.2f, 1.6f),
+            CreatePart("흰 리본 위", 86f, 44f, 70f, 8f, 18f, 3.5f, 2.6f, 0.8f),
+            CreatePart("흰 리본 아래", 84f, 47f, 50f, 54f, 13f, 3f, 2.9f, 0.8f),
+            CreatePart("오른쪽 옆머리", 176f, 52f, 200f, 90f, 22f, 3f, 3.3f, 1f),
+            CreatePart("붉은 리본", 108f, 172f, 103f, 200f, 18f, 3f, 2.8f, 1f),
+            CreatePart("푸른 리본", 151f, 156f, 150f, 198f, 16f, 2.5f, 3.1f, 1f)
+        };
+        AssetDatabase.CreateAsset(motion, MOTION_PATH);
+        return motion;
+    }
+
+    private static LetterSwayPart CreatePart(string partName, float anchorX, float anchorY, float tipX, float tipY,
+        float radius, float amplitude, float period, float lag) => new()
+    {
+        name = partName,
+        anchor = new Vector2(anchorX, anchorY),
+        tip = new Vector2(tipX, tipY),
+        radius = radius,
+        amplitude = amplitude,
+        period = period,
+        lag = lag
+    };
 
     private static LetterCharacterView PlaceCharacter(RectTransform root, string id, string region, Color color, float y)
     {
@@ -397,13 +437,10 @@ public static class LetterSceneBuilder
             TextAlignmentOptions.Left);
         CreateText("Region", root, string.Empty, 20f, Cream, new Vector2(-156f, 10f), new Vector2(160f, 60f),
             TextAlignmentOptions.TopLeft);
-        TMP_Text value = CreateText("Value", root, string.Empty, 22f, Cream, new Vector2(-156f, -52f), new Vector2(160f, 32f),
-            TextAlignmentOptions.Left);
-        LetterSanityBarView bar = BuildBar(root, new Vector2(-156f, -84f), new Vector2(160f, 22f), value);
 
         var view = root.gameObject.AddComponent<LetterCharacterView>();
         Connect(view, ("_assets", Assets), ("_portrait", portrait), ("_nameText", nameText),
-            ("_bar", bar), ("_highlight", highlight));
+            ("_highlight", highlight));
         SavePrefab(root.gameObject);
     }
 

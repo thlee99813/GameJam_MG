@@ -30,8 +30,9 @@ public class LetterSpriteEntry
 /// </summary>
 public class LetterAssetSet : ScriptableObject
 {
-    [SerializeField] private string _gameTitle = "별빛 우편국";
+    [SerializeField] private string _gameTitle = "Return to Magical Girls";
     [SerializeField] private TextAsset _story;
+    [SerializeField] private TextAsset _balance;
     [SerializeField] private LetterSpriteEntry[] _sprites = Array.Empty<LetterSpriteEntry>();
     [SerializeField] private LetterPortraitSet[] _portraits = Array.Empty<LetterPortraitSet>();
 
@@ -55,26 +56,43 @@ public class LetterAssetSet : ScriptableObject
     public AudioCue GameOver => _gameOver;
     public AudioCue Bgm => _bgm;
 
-    /// <summary>편지 데이터를 읽는다. 읽을 수 없으면 원인을 오류로 남기고 null을 돌려준다.</summary>
+    /// <summary>편지 글을 읽는다. 읽을 수 없으면 원인을 오류로 남기고 null을 돌려준다.</summary>
     public PostStory LoadStory()
     {
-        if (_story == null)
+        PostStory story = Load<PostStory>(_story, "MagicPost.json", loaded => loaded.Validate());
+        if (story == null) return null;
+
+        for (int i = 0; i < story.letters.Length; i++)
         {
-            Debug.LogError("[LetterAssetSet] MagicPost.json이 연결되지 않았습니다.", this);
+            if (story.letters[i].IsOutgoing && !story.HasMisreadText(i))
+                Debug.LogWarning($"[LetterAssetSet] {i + 1}번 편지에 오해한 글이 없어 그대로 전해진 것으로 처리합니다.", _story);
+        }
+        return story;
+    }
+
+    /// <summary>편지의 숨은 수치를 읽는다. 읽을 수 없으면 원인을 오류로 남기고 null을 돌려준다.</summary>
+    public PostBalance LoadBalance(PostStory story) =>
+        Load<PostBalance>(_balance, "MagicPostBalance.json", loaded => loaded.Validate(story));
+
+    private T Load<T>(TextAsset file, string fileName, Action<T> validate) where T : class
+    {
+        if (file == null)
+        {
+            Debug.LogError($"[LetterAssetSet] {fileName}이 연결되지 않았습니다.", this);
             return null;
         }
 
         try
         {
-            PostStory story = JsonUtility.FromJson<PostStory>(_story.text);
-            if (story == null) throw new FormatException("파일이 비어 있습니다.");
+            T data = JsonUtility.FromJson<T>(file.text);
+            if (data == null) throw new FormatException("파일이 비어 있습니다.");
 
-            story.Validate();
-            return story;
+            validate(data);
+            return data;
         }
         catch (Exception exception) when (exception is ArgumentException or FormatException)
         {
-            Debug.LogError($"[LetterAssetSet] MagicPost.json을 읽지 못했습니다: {exception.Message}", _story);
+            Debug.LogError($"[LetterAssetSet] {fileName}을 읽지 못했습니다: {exception.Message}", file);
             return null;
         }
     }

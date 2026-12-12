@@ -8,6 +8,7 @@ public class LetterAssetSync : AssetPostprocessor
 {
     private const string ASSET_SET_PATH = "Assets/08.Data/Letters/LetterAssetSet.asset";
     private const string STORY_PATH = "Assets/08.Data/MagicPost.json";
+    private const string BALANCE_PATH = "Assets/08.Data/MagicPostBalance.json";
     private const string OFFICE_FOLDER = "Assets/04.Art/Textures/PostOffice/";
     private const string CHARACTER_FOLDER = "Assets/04.Art/Textures/Characters/";
     private const string AUDIO_FOLDER = "Assets/06.Audio/Game/";
@@ -64,7 +65,7 @@ public class LetterAssetSync : AssetPostprocessor
     }
 
     private static bool IsWatched(string path) =>
-        path == STORY_PATH || path.StartsWith(OFFICE_FOLDER) || path.StartsWith(CHARACTER_FOLDER) ||
+        path == STORY_PATH || path == BALANCE_PATH || path.StartsWith(OFFICE_FOLDER) || path.StartsWith(CHARACTER_FOLDER) ||
         (path.StartsWith(AUDIO_FOLDER) && _audioExtensions.Any(path.EndsWith));
 
     [MenuItem("Tools/Letter/Sync Assets")]
@@ -83,6 +84,7 @@ public class LetterAssetSync : AssetPostprocessor
 
         var target = new SerializedObject(assets);
         target.FindProperty("_story").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(STORY_PATH);
+        target.FindProperty("_balance").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(BALANCE_PATH);
 
         SerializedProperty sprites = target.FindProperty("_sprites");
         sprites.arraySize = _officeSprites.Length;

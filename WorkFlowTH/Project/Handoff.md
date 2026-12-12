@@ -54,7 +54,7 @@
 - [ ] 제출할 곳의 주소 알려 주기.
 - [ ] 새 빌드를 처음부터 끝까지 해 보기.
 
-`Builds/`는 깃허브에 올라가지 않는다. 예전에 만든 `NightPost-Win64.zip`은 옛 규칙이니 제출하지 않는다.
+`Builds/`는 깃허브에 올라가지 않는다. 새 규칙이 들어간 빌드는 `ReturnToMagicalGirls-Win64.zip`이고 태환이 따로 보낸다. Unity 메뉴의 Magic Post → Build Windows x64로 직접 만들어도 된다. 예전에 만든 `NightPost-Win64.zip`은 옛 규칙이니 제출하지 않는다.
 
 ## 더 볼 곳
 

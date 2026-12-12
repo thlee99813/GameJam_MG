@@ -7,8 +7,6 @@ using UnityEngine.UI;
 public class LetterPlayController : MonoBehaviour
 {
     private const float ADVANCE_GUARD_SECONDS = 0.15f;
-    private const string FIRST_GUIDE = "단어를 누르면 가려진다. 다시 누르면 되돌린다.\n도장을 누르면 보낸다.";
-    private const string OUTGOING_GUIDE = "‘무엇을’을 가리면 다음 주 답장이 달라져요.";
 
     [SerializeField] private LetterAssetSet _assets;
     [SerializeField] private SceneReference _titleScene;
@@ -23,7 +21,6 @@ public class LetterPlayController : MonoBehaviour
     [SerializeField] private LetterStoryPanelView _endingPanel;
     [SerializeField] private TMP_Text _progressText;
     [SerializeField] private GameObject _guide;
-    [SerializeField] private TMP_Text _guideText;
 
     [Header("Buttons")]
     [SerializeField] private Button _stampButton;
@@ -33,6 +30,10 @@ public class LetterPlayController : MonoBehaviour
 
     [Header("Timing")]
     [SerializeField, Min(0f)] private float _weekHoldSeconds = 1f;
+
+    [Header("Test")]
+    [Tooltip("같은 값과 같은 선택이면 같은 결과가 나온다. 0이면 매번 다르다.")]
+    [SerializeField] private int _seed;
 
     private PostStory _story;
     private PostSession _session;
@@ -68,17 +69,18 @@ public class LetterPlayController : MonoBehaviour
         GameInputManager.Instance.PointerClicked += OnPointerClicked;
 
         _story = _assets.LoadStory();
-        if (_story == null)
+        PostBalance balance = _story != null ? _assets.LoadBalance(_story) : null;
+        if (balance == null)
         {
             yield return ShowLoadError();
             yield break;
         }
 
-        _session = new PostSession(_story);
+        _session = new PostSession(_story, balance, _seed != 0 ? _seed : null);
         _guide.SetActive(false);
-        _heroView.Setup(string.Empty, PostSession.STAFF_MAX);
+        _heroView.Setup(string.Empty, _session.StaffMax);
         for (int i = 0; i < _friendViews.Length; i++)
-            _friendViews[i].Setup(_story.friends[i].name, PostSession.FRIEND_MAX);
+            _friendViews[i].Setup(_story.friends[i].name, _session.FriendMax);
 
         PlayBgm(_assets.Bgm);
         yield return WaitForTransition();
@@ -105,7 +107,7 @@ public class LetterPlayController : MonoBehaviour
     {
         _retryButton.gameObject.SetActive(false);
         ((RectTransform)_titleButton.transform).anchoredPosition = Vector2.zero;
-        yield return _endingPanel.Show("편지 파일을 읽지 못했다", "MagicPost.json을 확인한 뒤 다시 시작해 주세요.", false, true);
+        yield return _endingPanel.Show("편지 파일을 읽지 못했다", "MagicPost.json과 MagicPostBalance.json을 확인한 뒤\n다시 시작해 주세요.", false, true);
     }
 
     private IEnumerator ShowWeek(int week)
@@ -122,12 +124,11 @@ public class LetterPlayController : MonoBehaviour
         LetterCharacterView friendView = _friendViews[_session.Owner];
 
         if (!letter.IsOutgoing) friendView.SetHighlighted(true);
-        ShowGuide(letter);
+        _guide.SetActive(_session.Number == 1);
         PlaySfx(_assets.Envelope);
         yield return _paperView.Enter(letter.from, letter.to, _session.Body);
 
         _isStampPressed = false;
-        ShowCost();
         SetLetterInput(true);
         while (!_isStampPressed) yield return null;
         SetLetterInput(false);
@@ -141,37 +142,20 @@ public class LetterPlayController : MonoBehaviour
         SendLetter(friendView);
     }
 
-    private void ShowGuide(PostLetter letter)
-    {
-        _guideText.text = letter.IsOutgoing ? OUTGOING_GUIDE : FIRST_GUIDE;
-        _guide.SetActive(letter.IsOutgoing || _session.Number == 1);
-    }
-
-    /// <summary>지금 보내면 직원과 받는 동기가 잃을 양을 막대에 보여 준다. 본부와 가족은 잃지 않는다.</summary>
-    private void ShowCost()
-    {
-        _heroView.SetPreview(_session.HiddenCount);
-        if (!_session.Letter.IsOutgoing)
-            _friendViews[_session.Owner].SetPreview(PostText.WORD_COUNT - _session.HiddenCount);
-    }
-
     private void SendLetter(LetterCharacterView friendView)
     {
-        int owner = _session.Owner;
         int staffBefore = _session.Staff;
-        int friendBefore = _session.Health(owner);
         _session.Send();
 
         int staff = _session.Staff;
-        int friend = _session.Health(owner);
+        int friend = _session.Health(_session.Owner);
         _heroView.SetPreview(0);
-        friendView.SetPreview(0);
         if (staff < staffBefore) _heroView.ApplyLoss(staff);
-        if (friend < friendBefore) friendView.ApplyLoss(friend);
+        friendView.ShowSanity(friend);
 
-        // 정신력이 남은 동기에게만 편지가 오므로 0이면 이번에 무너진 것이다.
+        // 동기가 다친 것은 소리로도 알리지 않는다. 0이 되면 이야기가 끊기므로 그때만 알린다.
         if (staff == 0 || friend == 0) PlaySfx(_assets.Break);
-        else if (staff < staffBefore || friend < friendBefore) PlaySfx(_assets.SanityDown);
+        else if (staff < staffBefore) PlaySfx(_assets.SanityDown);
     }
 
     private IEnumerator ShowText(string text)
@@ -228,7 +212,7 @@ public class LetterPlayController : MonoBehaviour
 
         bool isMasked = _session.IsHidden(index);
         _paperView.SetMasked(index, isMasked);
-        ShowCost();
+        _heroView.SetPreview(_session.Cost);
         PlaySfx(isMasked ? _assets.Mark : _assets.Unmark);
     }
 

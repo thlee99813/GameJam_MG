@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>주인공이나 동기 한 명의 얼굴과 정신력을 보여 준다.</summary>
+/// <summary>주인공이나 동기 한 명을 보여 준다. 동기는 막대가 없어 얼굴로만 상태를 알린다.</summary>
 public class LetterCharacterView : MonoBehaviour
 {
     private const float SHAKE_DURATION = 0.45f;
@@ -32,7 +32,7 @@ public class LetterCharacterView : MonoBehaviour
     {
         _maxSanity = sanity;
         if (_nameText != null) _nameText.text = displayName;
-        _bar.SetImmediate(sanity, sanity);
+        if (_bar != null) _bar.SetImmediate(sanity, sanity);
         ShowMood(LetterMood.Normal);
     }
 
@@ -48,10 +48,13 @@ public class LetterCharacterView : MonoBehaviour
         _highlight.DOFade(isHighlighted ? HIGHLIGHT_ALPHA : 0f, HIGHLIGHT_DURATION).SetLink(gameObject);
     }
 
+    /// <summary>얼마나 다쳤는지 드러내지 않고 얼굴만 맞춘다.</summary>
+    public void ShowSanity(int sanity) => ShowMood(LetterAssetSet.GetMood(sanity, _maxSanity));
+
     public void ApplyLoss(int sanity)
     {
         _bar.AnimateTo(sanity);
-        ShowMood(LetterAssetSet.GetMood(sanity, _maxSanity));
+        ShowSanity(sanity);
 
         RectTransform portrait = _portrait.rectTransform;
         portrait.DOKill();
