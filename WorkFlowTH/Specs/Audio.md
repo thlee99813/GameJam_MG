@@ -9,7 +9,7 @@ BGM·환경음·효과음을 한 곳에서 재생하고 버스별 볼륨을 관�
 ## 진입점
 
 - `Assets/01.Scripts/Audio/AudioManager.cs` (`AudioManager.Instance`)
-  - 재생: `Play(cue)`는 Cue의 Bus에 따라 나눈다. 직접 부를 때는 `PlayBgm` · `PlayAmbient` · `PlaySfx`
+  - 재생: `Play(cue)`는 Cue의 Bus에 따라 나눈다. 직접 부를 때는 `PlayBgm` · `PlayAmbient` · `PlaySfx`, 같은 배경음이 나오는 중인지는 `IsBgmPlaying(cue)`
   - 연타되는 효과음: `PlaySfx(cue, minInterval)`
   - 정지·페이드: `StopBgm` · `StopAmbient` · `FadeBgmVolume`, 대기가 필요하면 `StopBgmAndWait` · `StopAmbientAndWait`
   - 볼륨: `SetMasterVolume` · `SetBgmVolume` · `SetSfxVolume` · `SetAmbientVolume` · `SetVolumes` · `SaveCurrentVolumes`

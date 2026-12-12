@@ -52,6 +52,27 @@ public class SceneTransitionManager : Singleton<SceneTransitionManager>
         StartCoroutine(TransitionRoutine(sceneNameOrPath, beforeLoad));
     }
 
+    /// <summary>
+    /// 화면과 소리를 끊지 않고 전환한다. 미리 로드해 두고 isReady가 참이 되면 바로 바꾼다.
+    /// 두 씬의 화면을 똑같이 맞춰 두어야 자연스럽다. 시작하지 못하면 false를 돌려준다.
+    /// </summary>
+    public bool LoadSceneWithoutFade(SceneReference scene, Func<bool> isReady)
+    {
+        if (IsTransitioning) return false;
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(scene.ScenePath);
+        if (operation == null)
+        {
+            Debug.LogError($"[SceneTransitionManager] 씬을 로드할 수 없습니다. 빌드 프로필에 등록됐는지 확인하세요: {scene.ScenePath}");
+            return false;
+        }
+
+        IsTransitioning = true;
+        operation.allowSceneActivation = false;
+        StartCoroutine(SeamlessRoutine(operation, isReady));
+        return true;
+    }
+
     public void ReloadCurrentScene() => LoadScene(SceneManager.GetActiveScene().path);
 
     public Tween FadeScreenOut(float duration) => _fadeView != null ? _fadeView.FadeOut(duration) : null;
@@ -111,6 +132,18 @@ public class SceneTransitionManager : Singleton<SceneTransitionManager>
         if (_fadeView != null)
             yield return _fadeView.FadeIn(_fadeInDuration).WaitForCompletion();
 
+        IsTransitioning = false;
+    }
+
+    private IEnumerator SeamlessRoutine(AsyncOperation operation, Func<bool> isReady)
+    {
+        while (!isReady()) yield return null;
+
+        ResetRuntimeState();
+        operation.allowSceneActivation = true;
+        while (!operation.isDone) yield return null;
+
+        NotifySceneLoaded(SceneManager.GetActiveScene());
         IsTransitioning = false;
     }
 

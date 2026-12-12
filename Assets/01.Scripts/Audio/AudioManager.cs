@@ -41,6 +41,7 @@ public class AudioManager : Singleton<AudioManager>
     private readonly List<AudioSource> _sfxSources = new();
     private readonly Dictionary<AudioCue, float> _lastSfxPlayTimes = new();
     private AudioSource _currentBgmSource;
+    private AudioCue _currentBgmCue;
     private Coroutine _bgmFadeRoutine;
     private Coroutine _ambientFadeRoutine;
     private int _nextSfxSourceIndex;
@@ -111,7 +112,10 @@ public class AudioManager : Singleton<AudioManager>
             CrossFade(previousSource, nextSource, Mathf.Clamp01(targetVolume), fadeDuration));
 
         _currentBgmSource = nextSource;
+        _currentBgmCue = cue;
     }
+
+    public bool IsBgmPlaying(AudioCue cue) => _currentBgmCue == cue && _currentBgmSource.isPlaying;
 
     public void FadeBgmVolume(float targetVolume, float duration)
     {

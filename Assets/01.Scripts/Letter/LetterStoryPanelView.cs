@@ -19,11 +19,13 @@ public class LetterStoryPanelView : MonoBehaviour
     [SerializeField, Min(0f)] private float _fadeDuration = 0.3f;
 
     private CanvasGroup _group;
+    private Vector2 _portraitArea;
 
     private void Awake()
     {
         _group = GetComponent<CanvasGroup>();
         _group.alpha = 0f;
+        if (_portrait != null) _portraitArea = _portrait.rectTransform.sizeDelta;
         SetInputEnabled(false);
     }
 
@@ -35,7 +37,7 @@ public class LetterStoryPanelView : MonoBehaviour
         if (_portrait != null)
         {
             _portrait.gameObject.SetActive(portrait != null);
-            if (portrait != null) LetterSpriteSlot.Apply(_portrait, portrait);
+            if (portrait != null) LetterSpriteSlot.ApplyFit(_portrait, portrait, _portraitArea);
 
             // 얼굴이 없는 장은 글을 가운데로 올린다.
             _textRoot.anchoredPosition = new Vector2(0f, portrait != null ? 0f : NO_PORTRAIT_OFFSET_Y);

@@ -16,6 +16,7 @@ public class LetterPlayController : MonoBehaviour
     [SerializeField] private LetterCharacterView _heroView;
     [Tooltip("MagicPost.json의 friends와 같은 순서")]
     [SerializeField] private LetterCharacterView[] _friendViews;
+    [SerializeField] private LetterEntranceView _entrance;
     [SerializeField] private LetterStoryPanelView _weekPanel;
     [SerializeField] private LetterStoryPanelView _resultPanel;
     [SerializeField] private LetterStoryPanelView _endingPanel;
@@ -34,6 +35,9 @@ public class LetterPlayController : MonoBehaviour
     [Header("Test")]
     [Tooltip("같은 값과 같은 선택이면 같은 결과가 나온다. 0이면 매번 다르다.")]
     [SerializeField] private int _seed;
+
+    /// <summary>로비가 켜 두면 다음 판을 주인공의 등장으로 시작한다. 한 번 쓰면 꺼진다.</summary>
+    public static bool ShouldPlayEntrance { private get; set; }
 
     private PostStory _story;
     private PostSession _session;
@@ -64,6 +68,8 @@ public class LetterPlayController : MonoBehaviour
 
     private IEnumerator Start()
     {
+        bool hasEntrance = ShouldPlayEntrance;
+        ShouldPlayEntrance = false;
         SetLetterInput(false);
         GameInputManager.Instance.SubmitPressed += OnAdvancePressed;
         GameInputManager.Instance.PointerClicked += OnPointerClicked;
@@ -83,7 +89,13 @@ public class LetterPlayController : MonoBehaviour
             _friendViews[i].Setup(_story.friends[i].name, _session.FriendMax);
 
         PlayBgm(_assets.Bgm);
+        if (hasEntrance) _entrance.Prepare();
         yield return WaitForTransition();
+        if (hasEntrance)
+        {
+            _isAdvancePressed = false;
+            yield return _entrance.Play(() => _isAdvancePressed);
+        }
 
         int shownWeek = 0;
         while (_session.Phase != PostPhase.Finished)
@@ -229,7 +241,9 @@ public class LetterPlayController : MonoBehaviour
 
     private static void PlayBgm(AudioCue cue)
     {
-        if (cue != null && AudioManager.Instance != null) AudioManager.Instance.PlayBgm(cue);
+        // 로비에서 이어진 배경음은 처음으로 되돌리지 않는다.
+        if (cue != null && AudioManager.Instance != null && !AudioManager.Instance.IsBgmPlaying(cue))
+            AudioManager.Instance.PlayBgm(cue);
     }
 
     private static void StopBgm()

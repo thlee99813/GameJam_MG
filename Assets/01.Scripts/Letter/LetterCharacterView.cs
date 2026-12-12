@@ -18,10 +18,12 @@ public class LetterCharacterView : MonoBehaviour
 
     private int _maxSanity;
     private Color _fallbackColor;
+    private Vector2 _portraitArea;
 
     private void Awake()
     {
         _fallbackColor = _portrait.color;
+        _portraitArea = _portrait.rectTransform.sizeDelta;
     }
 
     public void Setup(string displayName, int sanity)
@@ -58,7 +60,7 @@ public class LetterCharacterView : MonoBehaviour
         Sprite sprite = _assets.GetPortrait(_characterId, mood);
         if (sprite != null)
         {
-            LetterSpriteSlot.Apply(_portrait, sprite);
+            LetterSpriteSlot.ApplyFit(_portrait, sprite, _portraitArea);
             return;
         }
 

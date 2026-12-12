@@ -18,6 +18,7 @@ public static class LetterSceneBuilder
     private const string PREFAB_FOLDER = "Assets/02.Prefabs/Letter";
     private const string AUDIO_PREFAB_PATH = "Assets/02.Prefabs/Manager/AudioManager.prefab";
     private const string BACKGROUND_PATH = "Assets/04.Art/Textures/PostOfficeLoop.png";
+    private const float LOBBY_ZOOM = 1.5f;
     private const string FONT_PATH = "Assets/09.Fonts/PyeojinGothic-Bold SDF.asset";
 
     // 화면 아래에서 책상 윗선까지의 높이. 주인공은 책상 뒤에 선다.
@@ -102,14 +103,20 @@ public static class LetterSceneBuilder
         PlaceManagers();
         RectTransform root = CreateCanvas("TitleCanvas");
 
-        CreateSprite("Background", root, "Title", new Color(0.1f, 0.12f, 0.2f), Vector2.zero, ScreenSize);
-        TMP_Text title = CreateText("Title", root, string.Empty, 120f, Cream, new Vector2(-450f, 200f), new Vector2(800f, 170f),
+        // 플레이와 같은 배경을 확대한다. 제목 뒤에 어두운 벽이, 오른쪽에 벨이 온다.
+        RectTransform background = CreateRect("Desk", root, Center, new Vector2(156f, 114f), ScreenSize);
+        background.localScale = new Vector3(LOBBY_ZOOM, LOBBY_ZOOM, 1f);
+        BuildBackground(background);
+
+        RectTransform menu = CreateRect("Menu", root, Center, Vector2.zero, ScreenSize);
+        TMP_Text title = CreateText("Title", menu, string.Empty, 120f, Cream, new Vector2(-450f, 200f), new Vector2(800f, 170f),
             TextAlignmentOptions.Left);
-        Button start = CreateTextButton("StartButton", root, "시작", 38f, new Vector2(-680f, -60f), _buttonSize);
-        Button quit = CreateTextButton("QuitButton", root, "끝내기", 38f, new Vector2(-680f, -170f), _buttonSize);
+        Button start = CreateTextButton("StartButton", menu, "시작", 38f, new Vector2(-680f, -60f), _buttonSize);
+        Button quit = CreateTextButton("QuitButton", menu, "끝내기", 38f, new Vector2(-680f, -170f), _buttonSize);
 
         var controller = root.parent.gameObject.AddComponent<LetterTitleController>();
-        Connect(controller, ("_assets", Assets), ("_titleText", title), ("_startButton", start), ("_quitButton", quit));
+        Connect(controller, ("_assets", Assets), ("_titleText", title), ("_startButton", start), ("_quitButton", quit),
+            ("_background", background), ("_menu", menu.gameObject.AddComponent<CanvasGroup>()));
         ConnectScene(controller, "_playScene", PLAY_SCENE_PATH);
         EditorSceneManager.SaveScene(scene);
     }
@@ -169,8 +176,28 @@ public static class LetterSceneBuilder
             ("_guide", guide.transform.parent.gameObject), ("_stampButton", stamp), ("_sendButton", send), ("_retryButton", retry),
             ("_titleButton", title));
         ConnectArray(controller, "_friendViews", characters);
+        BuildEntrance(controller);
         ConnectScene(controller, "_titleScene", TITLE_SCENE_PATH);
         EditorSceneManager.SaveScene(scene);
+    }
+
+    /// <summary>등장 순서. 동기 칸, 정신력, 나머지 조작 UI 순으로 나타난다.</summary>
+    internal static void BuildEntrance(LetterPlayController controller)
+    {
+        Transform root = controller.transform.Find("Screen");
+        string[] names = { "Character_haru", "Character_sora", "Character_iseul", "Hero/Sanity", "Progress", "SendButton", "StampButton" };
+        var panels = new CanvasGroup[names.Length];
+        for (int i = 0; i < names.Length; i++)
+        {
+            Transform panel = root.Find(names[i]);
+            if (panel == null) throw new InvalidOperationException($"등장할 UI를 찾지 못했습니다: {names[i]}");
+            panels[i] = panel.gameObject.AddComponent<CanvasGroup>();
+        }
+
+        var entrance = controller.gameObject.AddComponent<LetterEntranceView>();
+        Connect(entrance, ("_hero", root.Find("Hero/Portrait")));
+        ConnectArray(entrance, "_panels", panels);
+        Connect(controller, ("_entrance", entrance));
     }
 
     private static void ClearGenerated(Scene scene)
