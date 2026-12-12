@@ -1,5 +1,16 @@
 # 픽셀 아트
 
+## 픽셀 배경 생성
+
+GameJam_MG의 새 픽셀 배경에는 [Pixelcore 0.2.0](https://github.com/xikhar/pixelcore/tree/d6ed15e496217985402e6ef0f6c37bb6d35d7b42/skills/pixelcore)을 쓴다. 프로젝트 설치본은 자동 선택 범위를 배경 생성으로 한정했다.
+
+1. [스킬](../../.agents/skills/pixelcore/SKILL.md)을 읽고 Node.js 22 이상과 WebGL2를 지원하는 Chrome을 확인한다. Windows에서 Chrome을 찾지 못하면 현재 셸의 `$env:CHROME`에 chrome.exe 절대 경로를 넣는다.
+2. [개인 시안 폴더](../Temp/Map.md)에 장면별 작업 폴더를 만든다. 정지 배경은 `still`로 시작한다. 목표 격자에서 화면비, 깊이별 레이어, 재질, 광원, 팔레트를 정하고 생성 소스를 보존한다.
+3. 정지 배경은 같은 시점에 `shot.mjs --strict`로 두 번 캡처해 PNG가 일치하는지 확인한다. [반복 배경](AssetSets.md)은 이음새와 이동 범위도 확인한다.
+4. 원본 크기 PNG와 편집용 Aseprite 파일을 [결과 확인](#결과-확인) 기준으로 대조한다. 이미 격자가 맞는 출력은 그대로 사용한다. Unity에는 채택한 에셋만 넣는다.
+
+Windows에서 자체 검사를 통과해도 실제 장면에서 `link failed for composite`와 `CONTEXT_LOST_WEBGL`이 함께 발생할 수 있다. 이때 캡처와 검토 명령에 `--gpu swiftshader`를 붙여 다시 실행한다. 소프트웨어 렌더링 결과로 게임 성능을 판단하지 않는다.
+
 ## 제작 기준
 
 - 캔버스 크기와 투명 여백을 제외한 실제 그림 크기를 구분한다. 새 그림은 요청한 격자에서 설계한다. 여백만 바꿀 때는 픽셀을 확대·축소하지 않는다.
