@@ -13,5 +13,6 @@
 | 컷씬 | [Cutscene](Cutscene.md) |
 | 오브젝트 풀링 | [Pooling](Pooling.md) |
 | ESC 팝업 닫기 | [EscapePopup](EscapePopup.md) |
+| 편지·검열·정신력·결말 | [별빛 우편국](MagicPost.md) |
 
 초기 작성: 2026-12-12
