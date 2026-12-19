@@ -118,6 +118,7 @@ public static class LetterSceneBuilder
         Connect(controller, ("_assets", Assets), ("_titleText", title), ("_startButton", start), ("_quitButton", quit),
             ("_background", background), ("_menu", menu.gameObject.AddComponent<CanvasGroup>()));
         ConnectScene(controller, "_playScene", PLAY_SCENE_PATH);
+        LetterScenePreview.Apply(scene);
         EditorSceneManager.SaveScene(scene);
     }
 
@@ -178,6 +179,7 @@ public static class LetterSceneBuilder
         ConnectArray(controller, "_friendViews", characters);
         BuildEntrance(controller);
         ConnectScene(controller, "_titleScene", TITLE_SCENE_PATH);
+        LetterScenePreview.Apply(scene);
         EditorSceneManager.SaveScene(scene);
     }
 

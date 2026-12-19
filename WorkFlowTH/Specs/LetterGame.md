@@ -38,6 +38,8 @@
 - `Assets/01.Scripts/Letter/LetterTitleController.cs`: 로비의 시작과 끝내기. 시작하면 배경을 플레이 크기까지 물린다.
 - `Assets/01.Scripts/Letter/LetterEntranceView.cs`: 로비에서 넘어온 판의 주인공과 UI 등장.
 - `Assets/01.Scripts/Letter/LetterAssetSet.cs`: 글, 그림, 소리를 모은 연결표. `LoadStory()`가 글을 읽고 검사한다.
+- `Assets/01.Scripts/Letter/LetterScreenLayout.cs`: 씬에 펼쳐 둔 화면을 실행할 때 제자리로 옮긴다.
+- `Assets/01.Scripts/Letter/Editor/LetterScenePreview.cs`: 씬에 실제 그림과 예시 글을 채운다.
 - `Assets/01.Scripts/Letter/LetterPaperView.cs`: 어구 여섯 개와 서술어를 줄에 맞춰 놓고 편지의 움직임을 보여 준다.
 
 ## 동작
@@ -64,11 +66,26 @@
 - 로비의 확대 상태는 Main 씬 `TitleCanvas/Screen/Desk`의 위치와 크기다. 시간은 `TitleCanvas`의 `LetterTitleController`와 `PlayCanvas`의 `LetterEntranceView`에서 고친다.
 - UI 모양을 바꾸면 새 UI에 `CanvasGroup`을 붙여 `LetterEntranceView`의 `Panels`에 나타날 순서대로 연결한다. 주인공은 `Hero`에 연결한다.
 
+## 씬에서 보고 고치기
+
+실행하지 않아도 씬에 실제 그림과 첫 편지, 예시 글이 보인다. Play 씬의 Scene 뷰에는 화면들이 세로로 펼쳐져 있다.
+
+| 위치 | 화면 |
+| --- | --- |
+| 맨 위 (Y 0) | 플레이 화면. 게임 화면과 같은 자리다 |
+| 가운데 (Y -800) | `WeekPanel`(주차 알림)과 `ResultPanel`(보낸 결과) |
+| 맨 아래 (Y -1600) | `EndingPanel`(결말) |
+
+- 펼친 세 화면의 실행 위치는 `PlayCanvas/Screen`의 `LetterScreenLayout`에 있는 `Play Position`이다. 씬에 놓인 위치는 편집용이다. 화면 안쪽의 배치와 크기는 씬에서 고친 그대로 게임에 나온다.
+- `Screen`의 `RectMask2D`는 펼친 화면이 잘리지 않게 씬에서 꺼 두고 실행하면 켠다.
+- 씬의 글과 얼굴은 예시다. 실행하면 같은 자리에 실제 내용이 들어간다. 글은 `MagicPost.json`에서, 그림은 `Assets/04.Art/Textures/`에서 바꾼다.
+- 글이나 그림 크기를 바꾼 뒤 예시를 새로 맞추려면 씬을 열고 `Tools > Letter > Refresh Preview`를 누른 다음 저장한다. 손으로 옮긴 배치는 유지된다.
+
 ## 화면 배치와 그림 규칙
 
 - 왼쪽에 직원, 가운데에 편지, 오른쪽에 하루, 소라, 이슬의 얼굴이 있다.
 - 기준 화면은 1920×1080이다. 그림은 칸 수대로 저장하고 정수 배율로만 키운다. 얼굴 외의 그림은 2배다.
-- 인물 그림은 씬에 놓인 `Portrait` 자리(주인공 432×580, 동기 260×260)에 맞는 가장 큰 정수 배율을 자동으로 쓴다. 216×290은 2배, 432×580은 1배다. 자리를 10%까지 넘는 그림은 받아 준다. 비율이 달라도 늘어나지 않고 주인공의 아래 끝은 책상 윗선에 맞는다.
+- 인물 그림은 `LetterCharacterView`의 `Portrait Area`(주인공 432×580, 동기 260×260)에 맞는 가장 큰 정수 배율을 자동으로 쓴다. 216×290은 2배, 432×580은 1배다. 자리를 10%까지 넘는 그림은 받아 준다. 비율이 달라도 늘어나지 않고 주인공의 아래 끝은 책상 윗선에 맞는다.
 - 자리와 배수가 맞지 않으면 작게 보인다. 예를 들어 300×384는 2배로 키우면 정신력 칸을 덮어서 1배로 나온다.
 - 직원(`Hero`)은 원본 그림(Ref98)에서 배경만 오려내고 Pixel Snapper만 거친 도트다. 얼굴을 다시 그리지 않는다.
 - `_Tired`와 `_Broken`은 새로 그린 그림이 아니라 기본 그림의 색과 그늘을 바꾼 것이다.
@@ -100,6 +117,7 @@
 - 주인공 그림 다섯 크기와 동기 그림 네 크기에서 비율과 책상 윗선을 확인했다.
 - Unity 6000.3.23f1 복사본의 Play 모드에서 배경이 6초에 71번에서 0번으로 돌아왔다. 첫 편지를 보내는 동안 직원의 위치가 유지됐다. 1920×1080 렌더에서 직원과 책상 윗선이 맞는 것을 확인했다.
 - 에디터 Play 모드에서 확인: 모두 가리기(5통째 게임오버), 안 가리기, 핵심만 가리기(세 명 생존), 세 갈래 답장, 다시 하기, 타이틀로, 같은 씨앗의 재현, 동기 칸에 숫자와 막대가 없는 것.
+- 씬에 그림과 화면을 펼친 뒤 에디터 Play 모드에서 로비부터 두 판을 자동으로 진행했다. 화면 78개의 배치, 그림, 글이 펼치기 전과 같았고 예외가 없었다. `Build Scenes`로 새로 만든 씬도 편집 화면이 같았다. 이 변경이 들어간 Windows 빌드는 미검증이다.
 - `PostSession` 코드를 Unity 밖에서 전략마다 2만 판 돌려 결말 12개와 편지 갈래 30개가 모두 나오는 것을 확인했다.
 - 배포용 `Builds/ReturnToMagicalGirls-Win64.zip`은 압축을 풀어 실행되는 것까지 확인했다.
 - 미검증: 사람이 처음부터 끝까지 해 보기, 소리를 직접 듣기, 다른 PC에서 실행하기.

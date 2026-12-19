@@ -12,18 +12,19 @@ public class LetterCharacterView : MonoBehaviour
     [SerializeField] private LetterAssetSet _assets;
     [SerializeField] private string _characterId;
     [SerializeField] private Image _portrait;
+    [Tooltip("얼굴이 들어갈 자리의 크기. 그림은 이 안에서 정수 배율로 맞춘다. 0이면 씬에 놓인 크기를 쓴다.")]
+    [SerializeField] private Vector2 _portraitArea;
     [SerializeField] private TMP_Text _nameText;
     [SerializeField] private LetterSanityBarView _bar;
     [SerializeField] private Image _highlight;
 
     private int _maxSanity;
     private Color _fallbackColor;
-    private Vector2 _portraitArea;
 
     private void Awake()
     {
         _fallbackColor = _portrait.color;
-        _portraitArea = _portrait.rectTransform.sizeDelta;
+        if (_portraitArea == Vector2.zero) _portraitArea = _portrait.rectTransform.sizeDelta;
     }
 
     public void Setup(string displayName, int sanity)

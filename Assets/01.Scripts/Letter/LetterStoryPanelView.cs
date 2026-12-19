@@ -13,24 +13,33 @@ public class LetterStoryPanelView : MonoBehaviour
     [SerializeField] private TMP_Text _titleText;
     [SerializeField] private TMP_Text _bodyText;
     [SerializeField] private Image _portrait;
+    [Tooltip("얼굴이 들어갈 자리의 크기. 그림은 이 안에서 정수 배율로 맞춘다. 0이면 씬에 놓인 크기를 쓴다.")]
+    [SerializeField] private Vector2 _portraitArea;
     [SerializeField] private RectTransform _textRoot;
     [SerializeField] private GameObject _continueHint;
     [SerializeField] private GameObject _buttons;
     [SerializeField, Min(0f)] private float _fadeDuration = 0.3f;
 
     private CanvasGroup _group;
-    private Vector2 _portraitArea;
 
     private void Awake()
     {
         _group = GetComponent<CanvasGroup>();
         _group.alpha = 0f;
-        if (_portrait != null) _portraitArea = _portrait.rectTransform.sizeDelta;
+        if (_portrait != null && _portraitArea == Vector2.zero) _portraitArea = _portrait.rectTransform.sizeDelta;
         SetInputEnabled(false);
     }
 
     public IEnumerator Show(string title, string body, bool showContinueHint = true, bool showButtons = false,
         Sprite portrait = null)
+    {
+        SetContent(title, body, showContinueHint, showButtons, portrait);
+        SetInputEnabled(true);
+        yield return Fade(1f);
+    }
+
+    /// <summary>글과 얼굴만 바꾼다. 씬에서 보이는 예시도 이 메서드로 채운다.</summary>
+    public void SetContent(string title, string body, bool showContinueHint, bool showButtons, Sprite portrait = null)
     {
         if (_titleText != null) _titleText.text = title;
         if (_bodyText != null) _bodyText.text = body;
@@ -45,9 +54,6 @@ public class LetterStoryPanelView : MonoBehaviour
 
         if (_continueHint != null) _continueHint.SetActive(showContinueHint);
         if (_buttons != null) _buttons.SetActive(showButtons);
-
-        SetInputEnabled(true);
-        yield return Fade(1f);
     }
 
     public IEnumerator Hide()

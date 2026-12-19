@@ -54,9 +54,8 @@ public class LetterPaperView : MonoBehaviour
 
     public IEnumerator Enter(string from, string to, PostText body)
     {
-        _fromText.text = $"보낸 사람  {from}";
-        _toText.text = $"받는 사람  {to}";
-        Fill(body);
+        ClearWords();
+        Write(from, to, body, () => Instantiate(_wordPrefab, _wordRoot));
         _stampMark.gameObject.SetActive(false);
         _envelope.gameObject.SetActive(false);
         _paper.localScale = Vector3.one;
@@ -96,13 +95,18 @@ public class LetterPaperView : MonoBehaviour
         _envelope.gameObject.SetActive(false);
     }
 
-    private void Fill(PostText body)
+    /// <summary>앞 편지의 어구와 씬에 놓아 둔 예시 어구를 함께 지운다.</summary>
+    private void ClearWords()
     {
-        foreach (LetterWordView word in _words)
-        {
-            word.Clicked -= OnWordClicked;
-            Destroy(word.gameObject);
-        }
+        foreach (LetterWordView word in _words) word.Clicked -= OnWordClicked;
+        foreach (Transform word in _wordRoot) Destroy(word.gameObject);
+    }
+
+    /// <summary>편지 글을 쓰고 어구를 줄에 맞춰 놓는다. 씬에서 보이는 예시 편지도 이 메서드로 채운다.</summary>
+    public void Write(string from, string to, PostText body, Func<LetterWordView> createWord)
+    {
+        _fromText.text = $"보낸 사람  {from}";
+        _toText.text = $"받는 사람  {to}";
         _words.Clear();
 
         float lineWidth = _wordRoot.rect.width;
@@ -113,7 +117,7 @@ public class LetterPaperView : MonoBehaviour
         for (int i = 0; i <= body.words.Length; i++)
         {
             bool isVerb = i == body.words.Length;
-            LetterWordView word = Instantiate(_wordPrefab, _wordRoot);
+            LetterWordView word = createWord();
             float width = Mathf.Min(isVerb
                 ? word.Setup(i, body.verb, string.Empty, true, _wordPadding)
                 : word.Setup(i, body.words[i], _roles[i], false, _wordPadding), lineWidth);
